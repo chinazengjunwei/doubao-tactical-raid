@@ -119,9 +119,9 @@ button{font-family:var(--sans);color:var(--ink);background:none;border:none;curs
 /* ===================== 触屏控件 ===================== */
 #joyZone{position:absolute;left:0;bottom:0;width:52%;height:62%;pointer-events:none}
 #joyBase{position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;left:calc(var(--u)*14);bottom:calc(var(--u)*14);border-radius:50%;
-  border:1px solid rgba(239,231,214,.22);background:radial-gradient(circle,rgba(239,231,214,.10),rgba(239,231,214,.02) 70%);
-  opacity:.55;transition:opacity .2s,transform .12s;pointer-events:none}
-#joyBase.act{opacity:.95;transition:opacity .2s}
+  border:1.5px solid rgba(239,231,214,.42);background:radial-gradient(circle,rgba(239,231,214,.12),rgba(239,231,214,.04) 70%);
+  box-shadow:0 0 0 6px rgba(232,166,60,.06);opacity:.78;transition:opacity .2s;pointer-events:none}
+#joyBase.act{opacity:1;transition:opacity .2s}
 #joyBase::before,#joyBase::after{content:"";position:absolute;background:rgba(239,231,214,.16)}
 #joyBase::before{left:50%;top:14%;bottom:14%;width:1px}
 #joyBase::after{top:50%;left:14%;right:14%;height:1px}
@@ -191,19 +191,20 @@ body.drive #viewBtn{display:flex}
 #vehR{right:0;bottom:0;width:calc(var(--u)*9.4);height:calc(var(--u)*9.2)}
 
 /* 线性油门 / 转向滑杆 */
-#drivePad{position:absolute;right:calc(var(--u)*2.2);left:auto;bottom:calc(var(--u)*22);width:calc(var(--u)*36);height:calc(var(--u)*21);
-  display:none;z-index:45;pointer-events:none}
+#drivePad{position:absolute;right:calc(var(--u)*2.2);left:auto;bottom:calc(var(--u)*22);width:calc(var(--u)*58);height:calc(var(--u)*27);
+  display:none;z-index:58;pointer-events:none}
 #drivePad.on{display:block}
 #drivePad .track{position:absolute;border:1px solid rgba(239,231,214,.3);background:rgba(10,14,11,.45);pointer-events:auto;touch-action:none}
 #steerTrack{left:calc(var(--u)*9.5);bottom:calc(var(--u)*2);width:calc(var(--u)*25);height:calc(var(--u)*6);border-radius:4px}
 #steerKnob{position:absolute;top:50%;left:50%;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);border-radius:50%;
   background:rgba(232,166,60,.35);border:1px solid var(--amber);transform:translate(-50%,-50%);pointer-events:none}
-#thrTrack{left:calc(var(--u)*1);bottom:calc(var(--u)*2);width:calc(var(--u)*7.5);height:calc(var(--u)*19);border-radius:4px}
+#thrTrack{left:calc(var(--u)*1.5);bottom:calc(var(--u)*2.5);width:calc(var(--u)*7.6);height:calc(var(--u)*21);border-radius:5px;
+  background:repeating-linear-gradient(to top, rgba(232,166,60,.22) 0, rgba(232,166,60,.22) 1px, transparent 1px, transparent 21px), rgba(10,14,11,.62)!important;border-color:rgba(232,166,60,.55)!important}
 #thrKnob{position:absolute;left:6%;bottom:0;width:88%;height:calc(var(--u)*2.8);background:rgba(232,166,60,.4);
   border:1px solid var(--amber);border-radius:3px;transform:translateY(50%);pointer-events:none}
-#driveMode{position:absolute;left:calc(var(--u)*8);bottom:calc(var(--u)*0.6);font-size:10.5px;letter-spacing:.12em;
-  color:rgba(239,231,214,.55);white-space:nowrap;pointer-events:none}
-#thrVal{position:absolute;left:calc(var(--u)*1);bottom:calc(var(--u)*21.6);font-size:11px;color:var(--amber);letter-spacing:.1em}
+#driveMode{position:absolute;left:calc(var(--u)*10.4);bottom:calc(var(--u)*2.6);width:calc(var(--u)*46);font-size:11px;letter-spacing:.08em;line-height:1.5;
+  color:rgba(239,231,214,.85);white-space:normal;pointer-events:none}
+#thrVal{position:absolute;left:calc(var(--u)*6.0);bottom:calc(var(--u)*24.2);font-size:12px;color:var(--amber);letter-spacing:.06em;font-weight:600}
 body.drive #hintBar{opacity:0}
 body.drive #btnJump,body.drive #btnBag,body.drive #btnCrouch{display:none}
 body.ai-pilot #joyBase{display:none!important}
@@ -212,14 +213,14 @@ body.drive-car #joyKnob{border-radius:10px}
 body.drive:not(.drive-plane) #drivePad{display:none!important}
 body.drive #btnReload{right:calc(var(--u)*24);bottom:calc(var(--u)*3.2);width:calc(var(--u)*13);height:calc(var(--u)*8.6)}
 #thrTag,#steerTag{position:absolute;font-size:10px;letter-spacing:.12em;color:rgba(239,231,214,.65)}
-#thrTag{left:calc(var(--u)*1);bottom:calc(var(--u)*23.2)}
+#thrTag{left:calc(var(--u)*1.2);bottom:calc(var(--u)*24.4);color:var(--amber);font-size:10.5px}
 #steerTag{left:calc(var(--u)*9.5);bottom:calc(var(--u)*8.4)}
 
 /* 轻型飞机仪表盘（Piper Cub 风格：空速 / 高度 / 升降 / 油门） */
 #planeHud{position:absolute;left:50%;bottom:calc(var(--u)*8);transform:translateX(-50%);display:none;align-items:flex-end;gap:calc(var(--u)*1.2);
   padding:calc(var(--u)*1.4) calc(var(--u)*2);background:rgba(10,14,11,.82);border:1px solid rgba(239,231,214,.25);z-index:50;pointer-events:none}
 body.plane #planeHud{display:flex}
-#planeHud .pg{width:calc(var(--u)*9.4);height:calc(var(--u)*9.4);border-radius:50%;border:1px solid rgba(239,231,214,.3);
+#planeHud .pg{width:calc(var(--u)*8.5);height:calc(var(--u)*8.5);border-radius:50%;border:1px solid rgba(239,231,214,.3);
   background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.07),rgba(0,0,0,.4));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 #planeHud .pg b{font-size:calc(var(--u)*2.5);font-weight:500;color:var(--ink);line-height:1}
 #planeHud .pg span{font-size:8px;letter-spacing:.1em;color:rgba(239,231,214,.55)}
@@ -285,10 +286,13 @@ body.landscape #rotateHint{display:none}
 body.spin #app{position:fixed;left:0;top:0;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%);overflow:hidden}
 body.spin{overflow:hidden}
 /* 电梯上下键 */
-#liftPad{position:absolute;right:calc(var(--u)*2.6);bottom:calc(var(--u)*47);display:none;flex-direction:column;gap:6px;z-index:60}
+#liftPad{position:absolute;right:calc(var(--u)*2.8);bottom:calc(var(--u)*59);display:none;flex-direction:column;gap:7px;z-index:80;pointer-events:auto}
 #liftPad.on{display:flex}
-#liftPad button{border:1px solid rgba(239,231,214,.34);background:rgba(12,16,14,.55);color:var(--ink);font-size:11px;letter-spacing:.14em;padding:9px 12px;pointer-events:auto;min-width:76px}
-#liftPad button:active{background:rgba(232,166,60,.3);border-color:var(--amber)}
+#liftInfo{font-size:11px;letter-spacing:.06em;color:var(--amber);background:rgba(10,14,12,.78);border:1px solid rgba(232,166,60,.45);
+  padding:5px 8px;text-align:center;border-radius:4px;max-width:150px}
+#liftPad button{border:1px solid rgba(239,231,214,.5);background:rgba(12,16,14,.86);color:var(--ink);font-size:12.5px;letter-spacing:.08em;
+  padding:11px 14px;pointer-events:auto;min-width:104px;border-radius:5px;touch-action:none;cursor:pointer}
+#liftPad button:active{background:rgba(232,166,60,.4);border-color:var(--amber)}
 
 /* ===================== 驾驶舱（DOM） ===================== */
 #cockpitHud{position:absolute;inset:0;display:none;pointer-events:none;z-index:9}
@@ -498,7 +502,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <div id="thrTrack" class="track"><div id="thrKnob"></div></div>
     <div id="thrVal">0%</div><div id="thrTag">油门</div><div id="steerTag">方向</div>
     <div id="steerTrack" class="track"><div id="steerKnob"></div></div>
-    <div id="driveMode">松开油门回零</div>
+    <div id="driveMode">油门管速度 · 摇杆控机头</div>
   </div>
 
   <div id="planeHud">
@@ -506,11 +510,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <div class="pg"><span>高度</span><b id="pgAlt">0</b><i>m</i></div>
     <div class="pg"><span>升降</span><b id="pgVs">0</b><i>m/s</i></div>
     <div class="pg"><span>油门</span><b id="pgThr">0</b><i>%</i></div>
+    <div class="pg"><span>俯仰</span><b id="pgPit">0</b><i>抬头+</i></div>
     <button id="pilotBtn">让队友驾驶</button>
     <div id="pgWarn">失速</div>
   </div>
 
-  <div id="liftPad"><button id="liftUp">电梯 ↑</button><button id="liftDown">电梯 ↓</button></div>
+  <div id="liftPad"><div id="liftInfo">电梯</div><button id="liftUp" type="button">▲ 上一层</button><button id="liftDown" type="button">▼ 下一层</button></div>
   <div id="cockpitHud"><div class="wheel"></div></div>
 
   <div id="bag">
@@ -552,7 +557,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <div id="menu">
   <div id="menuInner">
     <div class="mLeft">
-      <div class="eyebrow">战术撤离 · 触屏射击 · <span style="color:#E8A63C">v2.1</span></div>
+      <div class="eyebrow">战术撤离 · 触屏射击 · <span style="color:#E8A63C">v2.2</span></div>
       <h1>豆包<br><em>战术突袭</em></h1>
       <p class="sub">清剿火力点、夺取情报，最后登上登陆舰或运输机撤离。弹药、掩体、载具都由你决定怎么用。</p>
       <div id="brief"></div>
@@ -609,13 +614,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         </div>
       </div>
       <div class="legend">
-        <div><b>左摇杆</b>前后左右移动 · 电梯 ↑↓ · 门自动开</div>
-        <div><b>右滑动</b>转身、抬头、回头</div>
+        <div><b>左摇杆</b>只认摇杆圆环内！圈外（含左半屏）拖动全部只转视角</div>
+        <div><b>电梯</b>走进电梯轿厢旁点「▲上一层 / ▼下一层」直达到层或天台</div>
+        <div><b>飞机</b>塞斯纳172 · 右侧油门滑杆管速度（松手保持不归零），摇杆上推上仰、下拉下俯、左右推压坡度转向</div>
+        <div><b>倍镜</b>中/高倍镜箱大幅增多并带蓝色光柱，出生点附近就有，开箱解锁步枪/机枪通用切换</div>
         <div><b>瞄准</b>凑到镜上放大</div>
         <div><b>蹲下</b>降低身形更稳</div>
         <div><b>换弹</b>重新压弹匣</div>
         <div><b>上车</b>获得装甲与速度</div>
-        <div><b>电脑</b>W/S 前后 · ←→ 平移 · 左键单击射击（拖动只转身）</div>
+        <div><b>电脑</b>W/S 前后 · ←→ 平移 · 左键单击射击（拖动只转视角不开枪）· PgUp/PgDn 或滚轮调飞机油门</div>
         <div><b>电脑按键</b>A 开镜 · B 背包 · C 上/下载具 · D 换弹 · E 蹲下 · F 趴下</div>
         <div><b>空格</b>跳跃 · 贴窗按空格翻窗进屋 · 对着雨棚/矮墙/爬梯按空格直接攀爬</div>
         <div><b>趴下</b>视野压到最低，适合雨棚、掩体后伏击</div>
@@ -1339,25 +1346,34 @@ function terrainGround(mat, w, d, cx, cz, segs) {
 }
 
 /* ---------- 多层建筑：楼板 / 房间 / 楼梯 ---------- */
-function floorSlabWithHole(x, z, w, d, y, hole, mat) {
+function floorSlabRects(x, z, w, d, y, holes, mat) {
   const t = 0.26;
   const slab = mat || MAT.concreteDark;
-  if (!hole) {
-    box(w, t, d, slab, x, y - t / 2, z, { cast: true, recv: true });
-    PLATFORMS.push({ minx: x - w / 2, maxx: x + w / 2, minz: z - d / 2, maxz: z + d / 2, y: y });
-    return;
+  const list = (holes || []).filter(Boolean);
+  let rects = [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]];
+  for (const h of list) {
+    const next = [];
+    for (const r of rects) {
+      const x0 = r[0], x1 = r[1], z0 = r[2], z1 = r[3];
+      const ix0 = Math.max(x0, h.x0), ix1 = Math.min(x1, h.x1);
+      const iz0 = Math.max(z0, h.z0), iz1 = Math.min(z1, h.z1);
+      if (ix0 >= ix1 || iz0 >= iz1) { next.push(r); continue; }
+      if (x0 < ix0 - 0.01) next.push([x0, ix0, z0, z1]);
+      if (ix1 < x1 - 0.01) next.push([ix1, x1, z0, z1]);
+      if (z0 < iz0 - 0.01) next.push([ix0, ix1, z0, iz0]);
+      if (iz1 < z1 - 0.01) next.push([ix0, ix1, iz1, z1]);
+    }
+    rects = next;
   }
-  const xL = x - w / 2, xR = x + w / 2, zB = z - d / 2, zF = z + d / 2;
-  const pieces = [
-    [xL, hole.x0, zB, zF], [hole.x1, xR, zB, zF],
-    [hole.x0, hole.x1, zB, hole.z0], [hole.x0, hole.x1, hole.z1, zF]
-  ];
-  for (const pc of pieces) {
-    const pw = pc[1] - pc[0], pd = pc[3] - pc[2];
-    if (pw < 0.2 || pd < 0.2) continue;
-    box(pw, t, pd, slab, (pc[0] + pc[1]) / 2, y - t / 2, (pc[2] + pc[3]) / 2, { cast: true, recv: true });
-    PLATFORMS.push({ minx: pc[0], maxx: pc[1], minz: pc[2], maxz: pc[3], y: y });
+  for (const r of rects) {
+    const pw = r[1] - r[0], pd = r[3] - r[2];
+    if (pw < 0.12 || pd < 0.12) continue;
+    box(pw, t, pd, slab, (r[0] + r[1]) / 2, y - t / 2, (r[2] + r[3]) / 2, { cast: true, recv: true });
+    PLATFORMS.push({ minx: r[0], maxx: r[1], minz: r[2], maxz: r[3], y: y });
   }
+}
+function floorSlabWithHole(x, z, w, d, y, hole, mat) {
+  floorSlabRects(x, z, w, d, y, hole ? [hole] : [], mat);
 }
 
 function buildStairs(x0, z0, y0, y1, axis, run, width, mat) {
@@ -1460,16 +1476,25 @@ function buildMultiBuilding(b) {
   for (let f = 0; f < floors - 1; f++) {
     buildStairs(sx, bayOf(f), f * fh, (f + 1) * fh, 'z', run, sw, MAT.concrete);
   }
-  // 楼板与屋顶：每层开洞对应"下一段即将上来的梯段"
+  // 电梯井参数（两层及以上都装电梯；楼板/隔墙/家具统一给井道让位）
+  const hasLift = floors >= 2 && w >= 18 && d >= 14;
+  const elW = 2.5, elD = 2.8;
+  const ex = x - w / 2 + 2.55, ez = z;
+  const liftHole = hasLift ? { x0: ex - elW / 2 - 0.14, x1: ex + elW / 2 + 0.14, z0: ez - elD / 2 - 0.14, z1: ez + elD / 2 + 0.14 } : null;
+  const liftWallL = ex - elW / 2 - 0.68, liftWallR = ex + elW / 2 + 0.68;
+  const liftClearZ = elD / 2 + 0.75;
+  const inLiftZone = (px, pz, pad) => hasLift && Math.abs(px - ex) < elW / 2 + (pad || 1.0) && Math.abs(pz - ez) < elD / 2 + (pad || 1.0);
+
+  // 楼板与屋顶：给楼梯和电梯井同时开洞（电梯井可直达天台）
   for (let f = 1; f <= floors; f++) {
     const upF = f - 1;
-    const hole = (f < floors) ? { x0: sx - sw / 2 - 0.35, x1: sx + sw / 2 + 0.35, z0: bayOf(upF) - 0.25, z1: bayOf(upF) + run - 0.45 } : null;
-    floorSlabWithHole(x, z, w, d, f * fh, hole, MAT.concreteDark);
+    const sHole = (f < floors) ? { x0: sx - sw / 2 - 0.35, x1: sx + sw / 2 + 0.35, z0: bayOf(upF) - 0.25, z1: bayOf(upF) + run - 0.45 } : null;
+    floorSlabRects(x, z, w, d, f * fh, [sHole, liftHole], MAT.concreteDark);
   }
   // 电梯：西侧一部，随层停靠
-  if (floors >= 3) elevatorShaft(x - w / 2 + 2.3, z, floors, fh, 2.5);
+  if (hasLift) elevatorShaft(ex, ez, floors, fh, elW, elD);
 
-  // 内部分隔（每层都切出独立房间，带门洞）
+  // 内部分隔（每层都切出独立房间，带门洞；绝不横穿电梯井）
   const nx = (b.rooms && b.rooms[0]) || 2;
   const nz = (b.rooms && b.rooms[1]) || 2;
   const innerW = w - t * 2, innerD = d - t * 2;
@@ -1478,6 +1503,7 @@ function buildMultiBuilding(b) {
     for (let i = 1; i < nx; i++) {
       const wx = x - innerW / 2 + innerW * i / nx;
       if (wx > sx - sw / 2 - 1.4 && wx < sx + sw / 2 + 1.4) continue;
+      if (hasLift && wx > liftWallL - 0.4 && wx < liftWallR + 0.4) continue;
       makeWall(wx, z, innerD, 'z', fh, 0.22, { y0: y0, door: [0.4, 0.6], doorPanel: true, seg: 3.6, mat: MAT.concreteDark, windows: 0 });
     }
     for (let j = 1; j < nz; j++) {
@@ -1485,6 +1511,14 @@ function buildMultiBuilding(b) {
       const stairL = sx - sw / 2 - 0.8, stairR = sx + sw / 2 + 0.8;
       const nearA = wz > bayA - 1.0 && wz < bayA + run + 1.0;
       const nearB = wz > bayB - 1.0 && wz < bayB + run + 1.0;
+      if (hasLift && Math.abs(wz - ez) < liftClearZ) {
+        // 电梯井横跨这堵隔墙：在井道两侧分段砌墙，井道里绝不留墙
+        const xL = x - innerW / 2, xR = x + innerW / 2;
+        const lenL = liftWallL - xL, lenR = xR - liftWallR;
+        if (lenL > 1.4) makeWall(xL + lenL / 2, wz, lenL, 'x', fh, 0.22, { y0: y0, door: [0.35, 0.65], doorPanel: true, seg: 3.4, mat: MAT.concreteDark, windows: 0 });
+        if (lenR > 1.4) makeWall(liftWallR + lenR / 2, wz, lenR, 'x', fh, 0.22, { y0: y0, door: [0.35, 0.65], doorPanel: true, seg: 3.4, mat: MAT.concreteDark, windows: 0 });
+        continue;
+      }
       if (nearA || nearB) {
         // 楼梯口：隔墙在楼梯两侧各留一段
         const xL = x - innerW / 2, xR = x + innerW / 2;
@@ -1496,16 +1530,18 @@ function buildMultiBuilding(b) {
       }
     }
 
-    // 房间里的杂物与货架
+    // 房间里的杂物与货架（避开电梯井及门口通道）
     for (let i = 0; i < 3; i++) {
       const px = x + rand(-innerW / 2 + 1.6, innerW / 2 - 1.6);
       const pz = z + rand(-innerD / 2 + 1.6, innerD / 2 - 1.6);
+      if (inLiftZone(px, pz, 1.25)) continue;
       if (px > sx - sw / 2 - 1.0 && px < sx + sw / 2 + 1.0 && ((pz > bayA - 1.0 && pz < bayA + run + 1.0) || (pz > bayB - 1.0 && pz < bayB + run + 1.0))) continue;
       if (Math.random() < 0.55) box(1.0, 1.0, 1.0, MAT.wood, px, y0 + 0.5, pz, { col: true, tag: 'crate', ry: rand(0, 1) });
       else cyl(0.3, 0.3, 0.92, MAT.rust, px, y0 + 0.46, pz, { col: true, tag: 'drum' });
     }
-    box(2.4, 1.9, 0.55, MAT.wood, x - innerW / 2 + 2.2, y0 + 0.95, z - innerD / 2 + 2.0, { col: true, tag: 'shelf' });
-    box(2.0, 0.42, 0.6, MAT.steelDark, x - innerW / 2 + 2.2, y0 + 0.35, z - innerD / 2 + 2.9, { col: true, tag: 'shelf' });
+    const sh1x = x - innerW / 2 + 2.2, sh1z = z - innerD / 2 + 2.0, sh2z = z - innerD / 2 + 2.9;
+    if (!inLiftZone(sh1x, sh1z, 1.2)) box(2.4, 1.9, 0.55, MAT.wood, sh1x, y0 + 0.95, sh1z, { col: true, tag: 'shelf' });
+    if (!inLiftZone(sh1x, sh2z, 1.2)) box(2.0, 0.42, 0.6, MAT.steelDark, sh1x, y0 + 0.35, sh2z, { col: true, tag: 'shelf' });
   }
 
   // 室内补光：高层只点亮低层，控制灯光数量
@@ -1686,13 +1722,21 @@ function buildPickup(x, z, type, yy) {
     box(0.72, 0.1, 0.1, MAT.steel, 0, 0.5, 0.02, { parent: g, cast: false });
     box(0.4, 0.14, 0.12, new THREE.MeshStandardMaterial({ color: 0xE8A63C, emissive: 0x6B4410, emissiveIntensity: 0.9 }), 0.24, 0.5, 0.12, { parent: g, cast: false });
   } else if (type === 'scope_mid' || type === 'scope_high') {
-    const boxMat = new THREE.MeshStandardMaterial({ color: 0x555B4B, roughness: 0.75, metalness: 0.25 });
-    const lensMat = new THREE.MeshStandardMaterial({ color: 0x8FB6D9, roughness: 0.25, metalness: 0.5, emissive: 0x1E3648, emissiveIntensity: 0.7 });
-    box(0.98, 0.5, 0.74, boxMat, 0, 0.27, 0, { parent: g, cast: true });
-    box(1.02, 0.07, 0.78, MAT.steelDark, 0, 0.56, 0, { parent: g, cast: false });
+    const hi = type === 'scope_high';
+    const glowCol = hi ? 0x6E8CFF : 0x4FD2FF;
+    const boxMat = new THREE.MeshStandardMaterial({ color: hi ? 0x3E4A6E : 0x3B5A63, roughness: 0.6, metalness: 0.3 });
+    const lensMat = new THREE.MeshStandardMaterial({ color: glowCol, roughness: 0.2, metalness: 0.4, emissive: glowCol, emissiveIntensity: 0.9 });
+    box(1.05, 0.52, 0.80, boxMat, 0, 0.27, 0, { parent: g, cast: true });
+    box(1.10, 0.07, 0.84, MAT.steelDark, 0, 0.56, 0, { parent: g, cast: false });
     box(0.62, 0.14, 0.16, MAT.steel, 0, 0.64, 0.02, { parent: g, cast: false });
     cyl(0.11, 0.11, 0.34, lensMat, 0.18, 0.64, 0.06, { parent: g, rz: Math.PI / 2, cast: false });
     box(0.1, 0.16, 0.18, MAT.steelDark, -0.2, 0.64, 0.06, { parent: g, cast: false });
+    // 发光瞄准镜标识 + 蓝色光柱：老远就能看到倍镜材料箱
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), new THREE.MeshBasicMaterial({ color: glowCol }));
+    gem.position.set(0, 1.18, 0); g.add(gem);
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.58, 4.4, 12, 1, true), new THREE.MeshBasicMaterial({ color: glowCol, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }));
+    beam.position.set(0, 2.7, 0); beam.castShadow = false; beam.receiveShadow = false; g.add(beam);
+    g.userData.gem = gem;
   } else if (type === 'ammo') {
     const olive = new THREE.MeshStandardMaterial({ color: 0x4C5340, roughness: 0.9, metalness: 0.2 });
     box(0.92, 0.46, 0.6, olive, 0, 0.28, 0, { parent: g, cast: true });
@@ -1704,8 +1748,9 @@ function buildPickup(x, z, type, yy) {
     box(0.34, 0.1, 0.1, new THREE.MeshStandardMaterial({ color: 0xD9DCC8, roughness: 0.7 }), 0, 0.66, 0, { parent: g, cast: false });
   }
   const ringGeo = new THREE.RingGeometry(0.55, 0.72, 20);
-  const ringCol = (type === 'scope_mid' || type === 'scope_high') ? 0x8FB6D9 : (type === 'ammo' ? 0xE8A63C : (type === 'weapon' ? 0xE8A63C : 0x8FD0A8));
-  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: ringCol, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false }));
+  const isScope = (type === 'scope_mid' || type === 'scope_high');
+  const ringCol = isScope ? (type === 'scope_high' ? 0x6E8CFF : 0x4FD2FF) : (type === 'ammo' ? 0xE8A63C : (type === 'weapon' ? 0xE8A63C : 0x8FD0A8));
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: ringCol, transparent: true, opacity: isScope ? 0.78 : 0.4, side: THREE.DoubleSide, depthWrite: false }));
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.05;
   g.add(ring);
@@ -1729,10 +1774,10 @@ const VEH_TYPES = {
     radius: 1.32, seatY: 1.58, seatF: 0.18, seatR: -0.34, len: 4.2, wid: 1.98
   },
   plane: {
-    name: '轻型飞机', maxF: 60, maxR: 0, accT: 6.0, brakeT: 4.2, coastT: 9.0, turn: 1.0,
+    name: '塞斯纳 172', maxF: 60, maxR: 0, accT: 6.0, brakeT: 4.2, coastT: 9.0, turn: 1.0,
     steerUp: 1.2, steerDown: 0.8, offroad: 1.0, climb: 0, armor: 900, grip: 6.0, drift: 0, seats: 4,
-    radius: 2.4, seatY: 2.15, seatF: 0.15, seatR: 0, len: 5.6, wid: 9.2,
-    fly: true, takeoff: 20, stall: 11, vmax: 70
+    radius:2.4, seatY:1.99, seatF: 0.70, seatR: -0.28, len: 8.2, wid: 10.8,
+    fly: true, takeoff: 22, stall: 12, vmax: 68
   }
 };
 
@@ -1810,38 +1855,196 @@ function buildVehicle(x, z, ry, type) {
     mkWheel(-0.92, -1.35, 0.36, 0.3);
     mkWheel(0.92, -1.35, 0.36, 0.3);
   } else if (t === 'plane') {
-    const wingMat = new THREE.MeshStandardMaterial({ color: 0x9AA097, roughness: 0.42, metalness: 0.45 });
-    const glassP = new THREE.MeshStandardMaterial({ color: 0x1E2F35, roughness: 0.12, metalness: 0.3, transparent: true, opacity: 0.62 });
-    // 机身（机头朝 -z）
-    box(1.42, 1.18, 5.2, bodyMat, 0, 1.05, 0, { parent: g, cast: true });
-    box(1.0, 0.9, 1.4, bodyMat2, 0, 1.08, -2.9, { parent: g, cast: true });
-    box(0.8, 0.6, 1.2, bodyMat2, 0, 1.15, -3.7, { parent: g, cast: true });
-    // 主翼 / 尾翼 / 垂尾
-    box(9.2, 0.14, 1.35, wingMat, 0, 1.18, -0.4, { parent: g, cast: true });
-    box(0.12, 0.3, 1.0, wingMat, 0, 1.28, -0.4, { parent: g, cast: false });
-    box(3.2, 0.12, 0.8, wingMat, 0, 1.32, 2.45, { parent: g, cast: true });
-    box(0.1, 1.05, 0.72, wingMat, 0, 1.9, 2.4, { parent: g, cast: true });
-    // 座舱
-    box(1.16, 0.16, 1.7, glassP, 0, 1.7, -0.65, { parent: g, cast: false });
-    box(1.05, 0.55, 0.08, glassP, 0, 1.52, -1.55, { parent: g, cast: false, rx: -0.35 });
-    // 机内四座、仪表盘与前操纵杆
-    for (const [sx, sz] of [[-0.34, -0.55], [0.34, -0.55], [-0.34, 0.75], [0.34, 0.75]]) {
-      box(0.38, 0.12, 0.42, trim, sx, 1.28, sz, { parent: g, cast: false });
-      box(0.38, 0.48, 0.10, trim, sx, 1.54, sz + 0.22, { parent: g, cast: false });
+    // ===== 塞斯纳 172（Skyhawk）高单翼教练机 =====
+    // 外层 g 只负责世界位置与航向 yaw；内层 att 负责俯仰 pitch / 横滚 roll（绕主起落架上方重心枢轴转）
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xEEF0EA, roughness: 0.36, metalness: 0.16 });
+    const bodyMat2 = new THREE.MeshStandardMaterial({ color: 0xE4E7DF, roughness: 0.42, metalness: 0.18 });
+    const blueMat = new THREE.MeshStandardMaterial({ color: 0x1C507A, roughness: 0.38, metalness: 0.25 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xD29B36, roughness: 0.45, metalness: 0.2 });
+    const whiteWing = new THREE.MeshStandardMaterial({ color: 0xEBEDE7, roughness: 0.40, metalness: 0.14 });
+    const strutMat = new THREE.MeshStandardMaterial({ color: 0xD8DCD4, roughness: 0.34, metalness: 0.45 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xB8DCE8, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
+    const panelMat = new THREE.MeshStandardMaterial({ color: 0x24282B, roughness: 0.72, metalness: 0.2 });
+    const seatMat = new THREE.MeshStandardMaterial({ color: 0x33383C, roughness: 0.85 });
+    const innerTan = new THREE.MeshStandardMaterial({ color: 0x8A8272, roughness: 0.86 });
+    const headlinerMat = new THREE.MeshStandardMaterial({ color: 0xCFC8B8, roughness: 0.9 });
+    const carpetMat = new THREE.MeshStandardMaterial({ color: 0x3A3833, roughness: 0.95 });
+    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x26292B, roughness: 0.5, metalness: 0.6 });
+    const gaugeFace = new THREE.MeshBasicMaterial({ color: 0xE8ECE6 });
+    const gaugeBezel = new THREE.MeshBasicMaterial({ color: 0x101214 });
+    const scrGreen = new THREE.MeshBasicMaterial({ color: 0x45D9A2 });
+    const navRed = new THREE.MeshBasicMaterial({ color: 0xF03B2A });
+    const navGrn = new THREE.MeshBasicMaterial({ color: 0x2EE07A });
+
+    const att = new THREE.Group();
+    att.position.set(0, 1.32, 0.52);       // 枢轴位于主起落架上方（绕主轮接地点抬头，地面不啃轮）
+    att.rotation.order = 'YXZ';
+    g.add(att);
+    const bodyG = new THREE.Group();
+    bodyG.position.set(0, -1.32, -0.52);   // 抵消枢轴偏移，内部仍用“离地高度 y / 机头 -z”的直观坐标建模
+    att.add(bodyG);
+    g.userData.att = att;
+    g.userData.bodyG = bodyG;
+
+    const strutBetween = (x0, y0, z0, x1, y1, z1, r, mat) => {
+      const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+      const L = Math.hypot(dx, dy, dz) || 1;
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 8), mat);
+      m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / L, dy / L, dz / L));
+      m.castShadow = true;
+      bodyG.add(m);
+      return m;
+    };
+    const pWheel = (px, pz, r, wd) => {
+      const tw = new THREE.Mesh(new THREE.CylinderGeometry(r, r, wd, 18), MAT.rubber);
+      tw.position.set(px, r, pz); tw.rotation.z = Math.PI / 2; tw.castShadow = true; bodyG.add(tw);
+      const rm = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.52, r * 0.52, wd * 1.04, 12), strutMat);
+      rm.position.set(px, r, pz); rm.rotation.z = Math.PI / 2; bodyG.add(rm);
+    };
+
+    // --- 机身（空心座舱：地板、下机身、门皮、窗框、顶棚，飞行员不再被实心盒子包住） ---
+    box(1.20, 0.50, 3.95, bodyMat, 0, 1.05, 0.15, { parent: bodyG, cast: true });        // 下机身 y 0.80~1.30
+    box(1.14, 0.42, 0.58, bodyMat, 0, 1.03, -1.95, { parent: bodyG, cast: true });       // 前脚部隔舱
+    box(1.08, 0.02, 3.30, carpetMat, 0, 1.31, 0.15, { parent: bodyG, cast: false });     // 地毯地板 y=1.32
+    for (const sx of [-1, 1]) {
+      box(0.05, 0.34, 3.10, bodyMat, sx * 0.585, 1.47, 0.15, { parent: bodyG, cast: true });   // 门皮（窗台以下）
+      box(0.02, 0.30, 3.04, innerTan, sx * 0.555, 1.47, 0.15, { parent: bodyG, cast: false }); // 内门板
+      box(0.018, 0.56, 3.10, glassMat, sx * 0.585, 1.92, 0.15, { parent: bodyG, cast: false }); // 大侧窗
+      box(0.05, 0.05, 3.10, bodyMat2, sx * 0.585, 2.215, 0.15, { parent: bodyG, cast: false }); // 窗上沿框
+      box(0.05, 0.60, 0.055, bodyMat, sx * 0.575, 1.92, 0.08, { parent: bodyG, cast: false });  // B 柱（前后门之间）
+      box(0.055, 0.62, 0.08, bodyMat, sx * 0.57, 1.92, 1.66, { parent: bodyG, cast: false });   // C 柱
+      box(0.10, 0.04, 0.62, innerTan, sx * 0.52, 1.63, -0.58, { parent: bodyG, cast: false });  // 前门扶手
+      // 涂装拉花（贴在表面外侧，避免闪烁）
+      box(0.012, 0.10, 3.10, blueMat, sx * 0.616, 1.44, 0.15, { parent: bodyG, cast: false });
+      box(0.012, 0.028, 3.10, goldMat, sx * 0.616, 1.525, 0.15, { parent: bodyG, cast: false });
     }
-    box(0.82, 0.28, 0.08, trim, 0, 1.48, -1.08, { parent: g, cast: false });
-    box(0.06, 0.34, 0.06, MAT.steelDark, 0, 1.35, -0.72, { parent: g, cast: false, rx: 0.18 });
-    box(0.28, 0.05, 0.05, MAT.steelDark, 0, 1.5, -0.66, { parent: g, cast: false });
-    for (const sx of [-0.62, 0.62]) box(0.06, 0.5, 1.55, trim, sx, 1.5, -0.35, { parent: g, cast: false });
-    // 起落架
-    mkWheel(0, -1.7, 0.26, 0.16);
-    mkWheel(-0.72, 0.9, 0.3, 0.18);
-    mkWheel(0.72, 0.9, 0.3, 0.18);
-    // 螺旋桨
-    box(0.16, 0.16, 0.4, trim, 0, 1.18, -4.25, { parent: g, cast: false });
-    box(0.08, 2.3, 0.06, MAT.steelDark, 0, 1.18, -4.36, { parent: g, cast: false });
-    box(2.3, 0.08, 0.06, MAT.steelDark, 0, 1.18, -4.36, { parent: g, cast: false });
-    box(0.5, 0.2, 0.1, lampMat, 0, 1.5, -4.15, { parent: g, cast: false });
+    box(1.16, 0.05, 3.25, headlinerMat, 0, 2.245, 0.15, { parent: bodyG, cast: false }); // 顶棚（下沿 2.22）
+    // 前风挡（倾斜玻璃 + A 柱）：下缘 (-1.66,1.80) → 上缘 (-1.24,2.24)
+    box(1.05, 0.62, 0.018, glassMat, 0, 2.02, -1.45, { parent: bodyG, cast: false, rx: 0.76 });
+    for (const sx of [-1, 1]) box(0.05, 0.63, 0.05, bodyMat, sx * 0.53, 2.02, -1.45, { parent: bodyG, cast: false, rx: 0.76 });
+    box(1.12, 0.055, 0.08, bodyMat, 0, 2.24, -1.22, { parent: bodyG, cast: false });
+    // 后窗与机身后段（逐渐收窄）
+    box(1.06, 0.55, 0.018, glassMat, 0, 1.92, 1.69, { parent: bodyG, cast: false });
+    box(0.98, 0.74, 1.05, bodyMat, 0, 1.36, 2.22, { parent: bodyG, cast: true });
+    box(0.74, 0.52, 1.12, bodyMat, 0, 1.28, 3.05, { parent: bodyG, cast: true });
+    box(0.42, 0.34, 0.36, bodyMat2, 0, 1.24, 3.74, { parent: bodyG, cast: true });
+    for (const sx of [-1, 1]) {
+      box(0.012, 0.08, 1.0, blueMat, sx * 0.495, 1.46, 2.2, { parent: bodyG, cast: false });
+      box(0.012, 0.07, 1.1, blueMat, sx * 0.375, 1.36, 3.05, { parent: bodyG, cast: false });
+    }
+
+    // --- 发动机罩（前机头白色斜罩，飞行员视线里能看到机鼻前段，符合 C172 实机画面） ---
+    box(1.10, 0.64, 1.62, bodyMat, 0, 1.14, -3.10, { parent: bodyG, cast: true });
+    box(0.86, 0.06, 1.55, bodyMat2, 0, 1.485, -3.08, { parent: bodyG, cast: false });
+    // 机头后段平滑斜坡连接到风挡下沿，封死机头与风挡之间的缝隙（俯视与前视均不露馅）
+    box(1.08, 0.07, 0.64, bodyMat, 0, 1.565, -2.03, { parent: bodyG, cast: true, rx: -0.20 });
+    box(1.10, 0.42, 0.22, bodyMat, 0, 1.44, -1.80, { parent: bodyG, cast: false });
+    box(1.16, 0.44, 1.58, bodyMat, 0, 0.98, -3.10, { parent: bodyG, cast: true });
+    for (const sx of [-1, 1]) box(0.012, 0.10, 1.60, blueMat, sx * 0.583, 1.16, -3.10, { parent: bodyG, cast: false });
+    box(0.22, 0.012, 1.58, blueMat, 0, 1.534, -3.08, { parent: bodyG, cast: false });
+    box(0.56, 0.14, 0.05, darkMetal, 0, 1.05, -3.92, { parent: bodyG, cast: false });   // 进气口
+    box(0.12, 0.10, 0.04, lampMat, 0, 1.28, -3.92, { parent: bodyG, cast: false });     // 着陆灯
+
+    // --- 仪表台（遮光罩 + 六联仪表 + 地平仪 + 无线电堆叠） ---
+    box(1.08, 0.32, 0.12, panelMat, 0, 1.65, -1.55, { parent: bodyG, cast: false });     // 面板正面 z=-1.49
+    box(1.10, 0.04, 0.32, panelMat, 0, 1.825, -1.46, { parent: bodyG, cast: false });    // 遮光罩
+    const dial = (gx, gy) => {
+      const bz = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.040, 0.016, 14), gaugeBezel);
+      bz.position.set(gx, gy, -1.484); bz.rotation.x = Math.PI / 2; bodyG.add(bz);
+      const fc = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.018, 14), gaugeFace);
+      fc.position.set(gx, gy, -1.482); fc.rotation.x = Math.PI / 2; bodyG.add(fc);
+    };
+    for (const [gx, gy] of [[-0.42, 1.70], [-0.31, 1.70], [-0.42, 1.60], [-0.31, 1.60], [-0.20, 1.70], [-0.20, 1.60]]) dial(gx, gy);
+    const horG = new THREE.Group(); horG.position.set(-0.31, 1.70, -1.470); bodyG.add(horG);
+    const skyHalf = new THREE.Mesh(new THREE.CircleGeometry(0.029, 14, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0x2E7FD4 }));
+    const gndHalf = new THREE.Mesh(new THREE.CircleGeometry(0.029, 14, Math.PI, Math.PI), new THREE.MeshBasicMaterial({ color: 0x8A5A32 }));
+    horG.add(skyHalf); horG.add(gndHalf);
+    g.userData.horizon = horG;
+    for (let i = 0; i < 3; i++) {
+      box(0.15, 0.036, 0.02, darkMetal, 0.10, 1.72 - i * 0.048, -1.485, { parent: bodyG, cast: false });
+      box(0.07, 0.018, 0.024, scrGreen, 0.08, 1.72 - i * 0.048, -1.484, { parent: bodyG, cast: false });
+    }
+
+    // --- C172 双驾驶盘（联动摇杆：前后推拉 + 左右转轮） ---
+    const makeYoke = (px) => {
+      const yg = new THREE.Group();
+      yg.position.set(px, 1.55, -1.12);
+      box(0.045, 0.045, 0.38, darkMetal, 0, -0.02, -0.19, { parent: yg, cast: false });
+      box(0.11, 0.09, 0.05, panelMat, 0, 0, 0, { parent: yg, cast: false });
+      box(0.32, 0.038, 0.038, darkMetal, 0, 0.02, 0.012, { parent: yg, cast: false });
+      for (const gx of [-0.14, 0.14]) box(0.038, 0.14, 0.042, darkMetal, gx, -0.045, 0.012, { parent: yg, cast: false });
+      box(0.04, 0.04, 0.056, goldMat, 0, 0.01, 0.01, { parent: yg, cast: false });
+      bodyG.add(yg);
+      return yg;
+    };
+    g.userData.yokeP = makeYoke(-0.28);
+    g.userData.yokeC = makeYoke(0.28);
+
+    // 油门杆（左上小油门台，推前加功率）
+    box(0.09, 0.06, 0.22, panelMat, -0.50, 1.49, -1.34, { parent: bodyG, cast: false });
+    const thrG = new THREE.Group(); thrG.position.set(-0.50, 1.52, -1.34); bodyG.add(thrG);
+    box(0.018, 0.12, 0.018, strutMat, 0, 0.06, 0, { parent: thrG, cast: false });
+    box(0.036, 0.036, 0.036, gaugeBezel, 0, 0.13, 0, { parent: thrG, cast: false });
+    g.userData.thrLever = thrG;
+
+    // --- 4 个座位（前排两张独立座椅 + 后排双座长椅 + 中央扶手） ---
+    for (const sx of [-0.28, 0.28]) {
+      box(0.40, 0.12, 0.44, seatMat, sx, 1.40, -0.70, { parent: bodyG, cast: false });
+      box(0.40, 0.50, 0.09, seatMat, sx, 1.70, -0.45, { parent: bodyG, cast: false });
+      box(0.22, 0.10, 0.07, seatMat, sx, 2.00, -0.45, { parent: bodyG, cast: false });
+      box(0.30, 0.05, 0.48, darkMetal, sx, 1.335, -0.70, { parent: bodyG, cast: false });
+    }
+    box(0.12, 0.12, 0.70, panelMat, 0, 1.38, -0.62, { parent: bodyG, cast: false });
+    box(0.98, 0.13, 0.44, seatMat, 0, 1.40, 0.92, { parent: bodyG, cast: false });
+    box(0.98, 0.50, 0.10, seatMat, 0, 1.70, 1.18, { parent: bodyG, cast: false });
+    for (const sx of [-0.26, 0.26]) box(0.22, 0.10, 0.07, seatMat, sx, 2.00, 1.18, { parent: bodyG, cast: false });
+
+    // --- 上单翼（C172 标志性高翼，翼展 10.8m）+ 翼尖航行灯 ---
+    box(10.8, 0.15, 1.62, whiteWing, 0, 2.38, -0.58, { parent: bodyG, cast: true });
+    box(10.7, 0.03, 0.06, blueMat, 0, 2.465, -1.36, { parent: bodyG, cast: false });
+    for (const sx of [-1, 1]) {
+      box(0.38, 0.14, 1.30, blueMat, sx * 5.28, 2.38, -0.54, { parent: bodyG, cast: false });
+      box(0.08, 0.08, 0.18, sx < 0 ? navRed : navGrn, sx * 5.48, 2.39, -0.48, { parent: bodyG, cast: false });
+      // 襟翼/副翼分界条
+      box(2.2, 0.012, 0.03, panelMat, sx * 3.2, 2.303, 0.12, { parent: bodyG, cast: false });
+      // 标志性斜撑杆：下机身侧面 → 机翼下表面
+      strutBetween(sx * 0.60, 1.06, -0.66, sx * 2.62, 2.30, -0.66, 0.034, strutMat);
+    }
+
+    // --- 尾翼（后掠垂尾 + 方向舵 + 低置平尾，C172 比例） ---
+    box(0.10, 1.04, 0.88, bodyMat, 0, 2.08, 3.36, { parent: bodyG, cast: true });
+    box(0.09, 0.52, 0.85, bodyMat, 0, 1.68, 2.92, { parent: bodyG, cast: true, rx: 0.52 }); // 背鳍前缘
+    box(0.12, 0.98, 0.16, blueMat, 0, 2.08, 3.79, { parent: bodyG, cast: false });
+    box(0.12, 0.08, 0.90, blueMat, 0, 2.62, 3.36, { parent: bodyG, cast: false });
+    box(0.10, 0.10, 0.10, lampMat, 0, 2.70, 3.75, { parent: bodyG, cast: false });
+    box(3.50, 0.08, 0.72, whiteWing, 0, 1.50, 3.42, { parent: bodyG, cast: true });
+    for (const sx of [-1, 1]) box(0.20, 0.10, 0.72, blueMat, sx * 1.72, 1.50, 3.42, { parent: bodyG, cast: false });
+
+    // --- 前三点固定起落架（机轮底面精确落在 y=0 地面） ---
+    pWheel(0, -2.95, 0.20, 0.13);
+    strutBetween(0, 0.20, -2.95, 0, 0.80, -2.88, 0.035, strutMat);
+    box(0.18, 0.22, 0.46, whiteWing, 0, 0.29, -2.95, { parent: bodyG, cast: true });
+    for (const sx of [-1, 1]) {
+      pWheel(sx * 0.98, 0.52, 0.24, 0.16);
+      strutBetween(sx * 0.98, 0.24, 0.52, sx * 0.52, 0.80, 0.52, 0.042, strutMat);
+      box(0.22, 0.28, 0.58, whiteWing, sx * 0.98, 0.38, 0.52, { parent: bodyG, cast: true });
+    }
+
+    // --- 两叶螺旋桨 + 白色桨帽 + 高速旋转模糊盘 ---
+    const propG = new THREE.Group();
+    propG.position.set(0, 1.14, -3.94);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.32, 14), bodyMat2);
+    cone.rotation.x = -Math.PI / 2; cone.position.set(0, 0, -0.09); propG.add(cone);
+    box(0.11, 1.92, 0.025, darkMetal, 0, 0, 0.06, { parent: propG, cast: false });
+    box(0.114, 0.13, 0.028, goldMat, 0, 0.88, 0.06, { parent: propG, cast: false });
+    box(0.114, 0.13, 0.028, goldMat, 0, -0.88, 0.06, { parent: propG, cast: false });
+    bodyG.add(propG);
+    g.userData.prop = propG;
+    const propDisc = new THREE.Mesh(new THREE.CircleGeometry(0.96, 28), new THREE.MeshBasicMaterial({ color: 0xE6ECEE, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false }));
+    propDisc.position.set(0, 1.14, -3.86); propDisc.castShadow = false; propDisc.visible = false;
+    bodyG.add(propDisc);
+    g.userData.propDisc = propDisc;
   } else {
     const glassClear = new THREE.MeshStandardMaterial({ color: 0x24363a, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.45 });
     box(1.96, 0.62, 4.0, bodyMat, 0, 0.82, 0, { parent: g, cast: true });
@@ -2072,42 +2275,52 @@ function awning(x, z, w, d, y) {
   }
 }
 
-function elevatorShaft(x, z, floors, floorH, w) {
-  const d = w + 0.4;
+function elevatorShaft(x, z, floors, floorH, w, dOpt) {
+  const d = dOpt || (w + 0.4);
   const topY = floors * floorH;
-  const el = { x: x, z: z, w: w, d: d, y: 0, floorH: floorH, floors: floors, top: topY, target: 0, riding: false };
-  // 井道四角立柱 + 半透明玻璃
+  const el = { x: x, z: z, w: w, d: d, y: 0, floorH: floorH, floors: floors, top: topY, target: 0, riding: false, carryPlayer: false, dw: 0 };
+  // 井道四角立柱（细柱碰撞，方便进出）+ 低透明度玻璃（不挡视线、无碰撞）
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    box(0.16, topY + 0.4, 0.16, MAT.steelDark, x + sx * w / 2, (topY + 0.4) / 2, z + sz * d / 2, { col: true, tag: 'shaft' });
+    box(0.13, topY + 0.4, 0.13, MAT.steelDark, x + sx * w / 2, (topY + 0.4) / 2, z + sz * d / 2, { col: true, tag: 'shaft' });
   }
-  const glass = new THREE.MeshStandardMaterial({ color: 0x7FA8B0, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
-  for (const sz of [-1, 1]) {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, topY), glass);
-    p.position.set(x, topY / 2, z + sz * d / 2); world.add(p);
-  }
+  const glass = new THREE.MeshStandardMaterial({ color: 0x8FC0CC, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.11, side: THREE.DoubleSide, depthWrite: false });
+  // 只在两侧与背面装玻璃，+Z 电梯门正面保持敞开方便进出
   for (const sx of [-1, 1]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(d, topY), glass);
     p.rotation.y = Math.PI / 2; p.position.set(x + sx * w / 2, topY / 2, z); world.add(p);
   }
-  // 轿厢
+  const backP = new THREE.Mesh(new THREE.PlaneGeometry(w, topY), glass);
+  backP.position.set(x, topY / 2, z - d / 2); world.add(backP);
+
+  // 轿厢（轿厢地板顶面恰在 y=0，随 el.y 升降）
   const cab = new THREE.Group();
   cab.position.set(x, 0, z);
-  box(w - 0.1, 0.1, d - 0.1, MAT.steel, 0, -0.05, 0, { parent: cab, cast: false });
-  box(0.06, 2.0, 0.06, MAT.steelDark, -w / 2 + 0.1, 1.0, -d / 2 + 0.1, { parent: cab, cast: false });
-  box(0.06, 2.0, 0.06, MAT.steelDark, w / 2 - 0.1, 1.0, -d / 2 + 0.1, { parent: cab, cast: false });
-  box(w - 0.2, 0.06, 0.06, MAT.steelDark, 0, 2.0, -d / 2 + 0.1, { parent: cab, cast: false });
-  const cabDoorMat = new THREE.MeshStandardMaterial({ color: 0x9FB3B4, roughness: 0.24, metalness: 0.55 });
-  const dw = (w - 0.18) / 2;
+  box(w - 0.04, 0.08, d - 0.04, MAT.steel, 0, -0.04, 0, { parent: cab, cast: false });
+  // 厢内扶手与顶框灯带
+  box(w - 0.2, 0.05, 0.05, MAT.steelDark, 0, 0.96, -d / 2 + 0.12, { parent: cab, cast: false });
+  for (const sx of [-1, 1]) {
+    box(0.05, 0.05, d - 0.3, MAT.steelDark, sx * (w / 2 - 0.1), 0.96, 0, { parent: cab, cast: false });
+    box(0.07, 2.25, 0.07, MAT.steelDark, sx * (w / 2 - 0.06), 1.12, -d / 2 + 0.06, { parent: cab, cast: false });
+  }
+  box(w - 0.1, 0.06, d - 0.1, MAT.steelDark, 0, 2.26, 0, { parent: cab, cast: false });
+  box(0.8, 0.03, 0.18, MAT.techLine, 0, 2.22, 0, { parent: cab, cast: false });
+  const cabDoorMat = new THREE.MeshStandardMaterial({ color: 0xB8C7C8, roughness: 0.22, metalness: 0.55 });
+  const dw = (w - 0.24) / 2;
   el.dw = dw;
-  el.doorL = box(dw, 2.1, 0.06, cabDoorMat, -dw / 2 - 0.02, 1.05, d / 2 - 0.04, { parent: cab, cast: false });
-  el.doorR = box(dw, 2.1, 0.06, cabDoorMat, dw / 2 + 0.02, 1.05, d / 2 - 0.04, { parent: cab, cast: false });
+  el.doorL = box(dw, 2.15, 0.05, cabDoorMat, -dw / 2 - 0.01, 1.075, d / 2 - 0.02, { parent: cab, cast: false });
+  el.doorR = box(dw, 2.15, 0.05, cabDoorMat, dw / 2 + 0.01, 1.075, d / 2 - 0.02, { parent: cab, cast: false });
   world.add(cab);
   el.cab = cab;
-  // 每层按钮灯
-  for (let f = 1; f <= floors; f++) {
-    box(0.12, 0.2, 0.06, MAT.techLine, x + w / 2 - 0.2, f * floorH - 0.9, z + d / 2 + 0.04, { cast: false });
+
+  // 每层门外指示灯 + 门框横梁（方便远远找到电梯）
+  for (let f = 0; f <= floors; f++) {
+    const fy = f * floorH;
+    box(w + 0.1, 0.12, 0.12, MAT.steelDark, x, fy + 2.32, z + d / 2, { cast: false });
+    box(0.32, 0.12, 0.06, MAT.techLine, x, fy + 2.48, z + d / 2 + 0.06, { cast: false });
   }
-  PLATFORMS.push({ minx: x - w / 2 + 0.1, maxx: x + w / 2 - 0.1, minz: z - d / 2 + 0.1, maxz: z + d / 2 - 0.1, y: 0, el: el });
+  const plat = { minx: x - w / 2 - 0.16, maxx: x + w / 2 + 0.16, minz: z - d / 2 - 0.16, maxz: z + d / 2 + 0.16, y: 0, el: el };
+  PLATFORMS.push(plat);
+  el.plat = plat;
   ELEVATORS.push(el);
 }
 
@@ -3465,24 +3678,46 @@ function buildCockpit() {
 }
 
 /* ---------- 电梯 / 翻窗 ---------- */
+function liftFloorName(el, f) {
+  return f >= el.floors ? '天台' : (f + 1) + ' 层';
+}
 function nearElevator() {
   if (PLAYER.driving) return null;
+  let best = null, bd = 99;
   for (const el of ELEVATORS) {
-    if (Math.abs(PLAYER.pos.x - el.x) < el.w / 2 + 0.25 && Math.abs(PLAYER.pos.z - el.z) < el.d / 2 + 0.25 && Math.abs(PLAYER.pos.y - el.y) < 1.0) return el;
+    // 到轿厢外边缘的水平距离：站在轿厢里为 0，站在门口 2.2 米内也能稳定唤起电梯按钮
+    const dx = Math.max(0, Math.abs(PLAYER.pos.x - el.x) - el.w / 2);
+    const dz = Math.max(0, Math.abs(PLAYER.pos.z - el.z) - el.d / 2);
+    const d = Math.hypot(dx, dz);
+    if (d > 2.2) continue;
+    if (PLAYER.pos.y < -0.6 || PLAYER.pos.y > el.top + 1.2) continue;
+    const fl = Math.round(PLAYER.pos.y / el.floorH);
+    if (fl < 0 || fl > el.floors) continue;
+    if (Math.abs(PLAYER.pos.y - fl * el.floorH) > 1.15) continue; // 必须站在某层楼面上
+    if (d < bd) { bd = d; best = el; }
   }
-  return null;
+  return best;
 }
 function useElevator(dir) {
   const el = nearElevator();
-  if (!el) return false;
+  if (!el) { toast('走近电梯轿厢或门口再按上下楼', 1500); return false; }
+  if (el.riding) { toast('电梯运行中 · 到站后开门', 1300); return false; }
   const d = dir === -1 ? -1 : 1;
-  const curF = Math.round(el.y / el.floorH);
+  // 以玩家所在楼层为准（不管轿厢刚才停在几楼，都能直接接人）
+  const curF = clamp(Math.round(PLAYER.pos.y / el.floorH), 0, el.floors);
   const nextF = clamp(curF + d, 0, el.floors);
-  if (nextF === curF) { toast(d > 0 ? '已到顶层' : '已到一层'); return false; }
+  if (nextF === curF) { toast(d > 0 ? '已在最高层（' + liftFloorName(el, curF) + '）' : '已在一层 · 无法再往下'); return false; }
+  el.y = curF * el.floorH;
+  el.cab.position.y = el.y;
+  if (el.plat) el.plat.y = el.y;
   el.target = nextF * el.floorH;
   el.riding = true;
-  toast('电梯' + (d > 0 ? '上行' : '下行') + ' · 到 ' + nextF + ' 层');
+  el.carryPlayer = true;
+  PLAYER.vy = 0; PLAYER.grounded = true;
+  PLAYER.prone = false; if (typeof refreshProneBtn === 'function') refreshProneBtn();
+  PLAYER.crouch = false; const bc = document.getElementById('btnCrouch'); if (bc) bc.classList.remove('on');
   Sfx.ui();
+  toast('电梯' + (d > 0 ? '上行' : '下行') + ' · ' + liftFloorName(el, curF) + ' → ' + liftFloorName(el, nextF), 1800);
   return true;
 }
 
@@ -3516,29 +3751,44 @@ function standY(x, z, hint) {
 function updateElevators(dt) {
   for (const el of ELEVATORS) {
     if (el.riding) {
-      const dy = el.target - el.y;
-      const step = Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6);
+      const dist = Math.abs(el.target - el.y);
+      const spd = Math.min(3.6, 0.85 + dist * 0.95); // 起步柔和加速、到站前减速
+      const step = Math.sign(el.target - el.y) * Math.min(dist, dt * spd);
       el.y += step;
-      if (Math.abs(dy) < 0.02) { el.y = el.target; el.riding = false; Sfx.step(); }
+      if (Math.abs(el.target - el.y) < 0.012) {
+        el.y = el.target; el.riding = false; Sfx.step();
+        const f = Math.round(el.y / el.floorH);
+        toast('电梯到站 · ' + liftFloorName(el, f) + '，门已打开', 1800);
+        if (PLAYER.driving) { el.carryPlayer = false; }
+      }
     }
     el.cab.position.y = el.y;
-    // 轿厢门：到站且附近有人时滑开
-    const nearBy = !PLAYER.driving && Math.hypot(PLAYER.pos.x - el.x, PLAYER.pos.z - el.z) < 3.4 && Math.abs(PLAYER.pos.y - el.y) < 1.2;
-    const doorOpen = nearBy ? 1 : 0;
+    if (el.plat) el.plat.y = el.y;
+    // 轿厢门：停止且有人在附近时打开，运行中关闭
+    const nearBy = !PLAYER.driving && Math.hypot(PLAYER.pos.x - el.x, PLAYER.pos.z - el.z) < 3.6 && Math.abs(PLAYER.pos.y - el.y) < 1.6;
+    const doorOpen = (!el.riding && nearBy) ? 1 : 0;
+    el._doorAmt = lerp(el._doorAmt || 0, doorOpen, Math.min(1, dt * 7));
     if (el.doorL) {
-      el.doorL.position.x = -el.dw / 2 - 0.02 - el.dw * 0.92 * doorOpen;
-      el.doorR.position.x = el.dw / 2 + 0.02 + el.dw * 0.92 * doorOpen;
+      el.doorL.position.x = -el.dw / 2 - 0.01 - el.dw * el._doorAmt;
+      el.doorR.position.x = el.dw / 2 + 0.01 + el.dw * el._doorAmt;
+    }
+    // 按钮乘梯的玩家：全程锁定在轿厢内，平稳带到目标层
+    if (!PLAYER.driving && el.carryPlayer) {
+      PLAYER.pos.x = lerp(PLAYER.pos.x, el.x, Math.min(1, dt * 8));
+      PLAYER.pos.z = lerp(PLAYER.pos.z, el.z, Math.min(1, dt * 8));
+      PLAYER.pos.y = el.y; PLAYER.vy = 0; PLAYER.grounded = true;
+      if (!el.riding) el.carryPlayer = false;
     }
     // 电梯里的敌人随轿厢升降
     for (const e of ENEMIES) {
       if (!e.alive) continue;
-      if (Math.abs(e.pos.x - el.x) < el.w / 2 && Math.abs(e.pos.z - el.z) < el.d / 2) {
-        if (e.aliveY > el.y - 3 && e.aliveY < el.y + 3.4) e.aliveY = el.y;
+      if (Math.abs(e.pos.x - el.x) < el.w / 2 + 0.2 && Math.abs(e.pos.z - el.z) < el.d / 2 + 0.2) {
+        if (e.aliveY > el.y - 3 && e.aliveY < el.y + 3.6) e.aliveY = el.y;
       }
     }
-    for (const p of PLATFORMS) if (p.el === el) p.y = el.y;
-    if (!PLAYER.driving && Math.abs(PLAYER.pos.x - el.x) < el.w / 2 && Math.abs(PLAYER.pos.z - el.z) < el.d / 2) {
-      if (Math.abs(PLAYER.pos.y - el.y) < 0.8) { PLAYER.pos.y = el.y; PLAYER.vy = 0; PLAYER.grounded = true; }
+    // 没有按按钮但恰好站在轿厢里的玩家，也被轿厢带着走（不被楼板吸走）
+    if (!PLAYER.driving && !el.carryPlayer && Math.abs(PLAYER.pos.x - el.x) < el.w / 2 && Math.abs(PLAYER.pos.z - el.z) < el.d / 2) {
+      if (Math.abs(PLAYER.pos.y - el.y) < 0.75) { PLAYER.pos.y = el.y; PLAYER.vy = 0; PLAYER.grounded = true; }
     }
   }
 }
@@ -3639,7 +3889,7 @@ function tryFire() {
   if (WPN.reloading > 0 || WPN.cd > 0) return;
   if (cfg.melee) { meleeSwing(); return; }
   if (PLAYER.driving && !cfg.vehOK) {
-    if (WPN.noGunWarnT <= 0) { WPN.noGunWarnT = 1.2; toast('车内只能用手机 · 长枪放不进驾驶舱'); }
+    if (WPN.noGunWarnT <= 0) { WPN.noGunWarnT = 1.2; toast('车内只能用手枪 · 长枪放不进驾驶舱'); }
     return;
   }
   if (cfg.magSize <= 0) { meleeSwing(); return; }
@@ -3830,7 +4080,7 @@ function updateLook(dt) {
   if (PLAYER.driving) {
     // 驾驶时镜头锁在驾驶座：只转视线，身体随车
     PLAYER.driveLook = clamp(PLAYER.driveLook - input.lookDX * sens, -Math.PI * 0.92, Math.PI * 0.92);
-    PLAYER.pitch = clamp(PLAYER.pitch - input.lookDY * sens, -0.95, 0.85);
+    PLAYER.pitch = clamp(PLAYER.pitch - input.lookDY * sens, -1.05, 0.95);
     PLAYER.yaw = PLAYER.driving.yaw + PLAYER.driveLook;
   } else {
     PLAYER.yaw -= input.lookDX * sens;
@@ -3848,19 +4098,33 @@ function playerEye(out) {
 
 function updatePlayer(dt) {
   updateLook(dt);
+  // 正在运行的电梯：锁定乘客随轿厢平稳升降
+  let lockLift = null;
+  for (const el of ELEVATORS) {
+    if (!el.riding && !el.carryPlayer) continue;
+    const inCab = Math.abs(PLAYER.pos.x - el.x) < el.w / 2 && Math.abs(PLAYER.pos.z - el.z) < el.d / 2 && Math.abs(PLAYER.pos.y - el.y) < 1.3;
+    if (el.carryPlayer || (el.riding && inCab)) { lockLift = el; break; }
+  }
+  // 车辆视角松手后自动回正到车头正前方（车转向时视角立即同步，不滞后）
+  if (G._lookHoldT > 0) G._lookHoldT = Math.max(0, G._lookHoldT - dt);
+  if (PLAYER.driving && PLAYER.driving.cfg && !PLAYER.driving.cfg.fly && !(G._lookHoldT > 0)) {
+    PLAYER.driveLook = lerp(PLAYER.driveLook, 0, Math.min(1, dt * 3.5));
+    PLAYER.pitch = lerp(PLAYER.pitch, 0, Math.min(1, dt * 1.6));
+  }
 
   // 键盘补充
   let kx = 0, ky = 0;
-  if (input.keys['w'] || input.keys['arrowup'] || input.keys['pageup']) ky += 1;
-  if (input.keys['s'] || input.keys['arrowdown'] || input.keys['pagedown']) ky -= 1;
-  if (input.keys['q'] || input.keys['arrowleft']) kx -= 1;
-  if (input.keys['e'] || input.keys['arrowright']) kx += 1;
+  if (input.keys['w'] || input.keys['arrowup']) ky += 1;
+  if (input.keys['s'] || input.keys['arrowdown']) ky -= 1;
+  if (input.keys['arrowleft']) kx -= 1;
+  if (input.keys['arrowright']) kx += 1;
   let mx = input.mx, my = input.my;
   if (kx || ky) { mx = kx; my = ky; }
   if (PLAYER.driving) { mx = 0; my = 0; }
 
   // 跳跃
-  if (input.jump && !PLAYER.driving) {
+  if (lockLift) input.jump = false;
+  if (input.jump && !PLAYER.driving && !lockLift) {
     input.jump = false;
     PLAYER.prone = false;
     if (typeof refreshProneBtn === 'function') refreshProneBtn();
@@ -3881,7 +4145,14 @@ function updatePlayer(dt) {
 
   if (PLAYER.driving) {
     updateVehicle(dt, input.mx, input.my, kx, ky);
+  } else if (lockLift) {
+    // 乘电梯运行中：人被轿厢托着走，不吃重力、不被楼板吸附，也不受碰撞推挤
+    const el = lockLift;
+    PLAYER.pos.x = lerp(PLAYER.pos.x, el.x, Math.min(1, dt * 8));
+    PLAYER.pos.z = lerp(PLAYER.pos.z, el.z, Math.min(1, dt * 8));
+    PLAYER.pos.y = el.y; PLAYER.vy = 0; PLAYER.grounded = true; PLAYER.moveAmt = 0;
   } else {
+    PLAYER.liftLock = null;
     const baseSpeed = PLAYER.prone ? 0.95 : (PLAYER.crouch ? 1.95 : (PLAYER.ads ? 2.15 : 4.35));
     let speed = mag > 0.88 ? (PLAYER.prone ? 1.15 : (PLAYER.crouch ? 2.5 : (PLAYER.ads ? 2.6 : 6.05))) : baseSpeed;
     const wf = waterFactorAt(PLAYER.pos.x, PLAYER.pos.z);
@@ -3936,55 +4207,65 @@ function updatePlayer(dt) {
   const shakeY = PLAYER.shake > 0 ? rand(-PLAYER.shake, PLAYER.shake) : 0;
   if (PLAYER.shake > 0) PLAYER.shake = Math.max(0, PLAYER.shake - dt * 0.06);
 
-  let camRoll = 0;
+  let camRoll = 0, camPitch = PLAYER.pitch + PLAYER.recoil, camYaw = PLAYER.yaw, camCustom = false;
   camera.position.set(PLAYER.pos.x + shakeX, PLAYER.pos.y + PLAYER.eyeH + bob + shakeY, PLAYER.pos.z);
   if (PLAYER.driving) {
-    // 镜头固定在驾驶座，只能转头看；可切换机内/机外视角
     const v = PLAYER.driving;
     const fx = -Math.sin(v.yaw), fz = -Math.cos(v.yaw);
     const rx = Math.cos(v.yaw), rz = -Math.sin(v.yaw);
     const cfg = v.cfg || VEH_TYPES.suv;
     const out = !!v.camOut;
+    camYaw = v.yaw + PLAYER.driveLook;
     if (cfg.fly) {
+      v._cx = v._cy = v._cz = undefined; v._lkP = null;
       if (out) {
-        // 机外追尾视角：位置做阻尼跟随，机身晃动不再直接传到镜头
-        const tx = v.x - fx * 7.6 + rx * 0.18, ty = (v.y || 0) + 3.6, tz = v.z - fz * 7.6 + rz * 0.18;
-        if (v._cx === undefined) { v._cx = tx; v._cy = ty; v._cz = tz; }
-        const k = Math.min(1, dt * 5.5);
-        v._cx = lerp(v._cx, tx, k); v._cy = lerp(v._cy, ty, k); v._cz = lerp(v._cz, tz, k);
-        camera.position.set(v._cx, v._cy + shakeY, v._cz);
-        camRoll = -v.roll * 0.28;
+        // 机外追尾：刚体跟随机尾方向，平滑阻尼看目标点，拉升时能看到机头昂起
+        const tx = v.x - fx * 13.5 + rx * 2.2, ty = v.y + 3.3 - Math.sin(v.pitch || 0) * 2.5, tz = v.z - fz * 13.5 + rz * 2.2;
+        if (v._outX === undefined) { v._outX = tx; v._outY = ty; v._outZ = tz; }
+        const k = Math.min(1, dt * 7.5);
+        v._outX = lerp(v._outX, tx, k); v._outY = lerp(v._outY, ty, k); v._outZ = lerp(v._outZ, tz, k);
+        camera.position.set(v._outX, v._outY, v._outZ);
+        const lx = v.x + fx * 10, lz = v.z + fz * 10, ly = v.y + 1.5 + Math.sin(v.pitch || 0) * 13;
+        if (!v._lkP) v._lkP = new THREE.Vector3(lx, ly, lz);
+        else v._lkP.lerp(new THREE.Vector3(lx, ly, lz), Math.min(1, dt * 9));
+        camera.lookAt(v._lkP);
+        camera.rotateZ(-v.roll * 0.12);
+        camCustom = true;
       } else {
-        // 机内座舱视角：前排驾驶座，能看见操纵杆、座舱和后排座椅
-        v._cx = v._cy = v._cz = undefined;
-        camera.position.set(
-          v.x + rx * 0.18 + fx * 0.45 + shakeX,
-          (v.y || 0) + 1.58 + bob + shakeY,
-          v.z + rz * 0.18 + fz * 0.45
-        );
-        camRoll = -v.roll * 0.55;
+        // 机内座舱：眼睛刚性固定在座椅上（随机身俯仰/横滚一起转），不会陷进机身或漂移
+        if (v.mesh && v.mesh.userData && v.mesh.userData.bodyG) {
+          v.mesh.updateMatrixWorld(true);
+          const seatZ = v.aiPilot ? 0.80 : -0.95, seatX = v.aiPilot ? 0.0 : -0.28;
+          const wp = v.mesh.userData.bodyG.localToWorld(new THREE.Vector3(seatX, v.aiPilot ? 1.94 : 1.99, seatZ));
+          camera.position.set(wp.x + shakeX, wp.y + shakeY, wp.z);
+        } else {
+          camera.position.set(v.x + rx * 0.28 + fx * 0.70, v.y + 1.92, v.z + rz * 0.28 + fz * 0.70);
+        }
+        camPitch = PLAYER.pitch + (v.pitch || 0) * 0.88 + PLAYER.recoil;
+        camYaw = v.yaw + PLAYER.driveLook;
+        camRoll = -(v.roll || 0) * 0.88; // v.roll>0 为右压坡度：镜头随身体向右倾
+        PLAYER.pitch = clamp(PLAYER.pitch, -0.78, 0.72); // 限制相对座舱的抬头/低头，保证始终能回到正常视野
       }
     } else if (out) {
-      const tx = v.x - fx * 4.4 + rx * 0.15, ty = (v.y || 0) + 1.9, tz = v.z - fz * 4.4 + rz * 0.15;
-      if (v._cx === undefined) { v._cx = tx; v._cy = ty; v._cz = tz; }
-      const k = Math.min(1, dt * 5.5);
-      v._cx = lerp(v._cx, tx, k); v._cy = lerp(v._cy, ty, k); v._cz = lerp(v._cz, tz, k);
-      camera.position.set(v._cx, v._cy + shakeY, v._cz);
+      // 车辆机外视角：位置与方向都刚性挂在车上，车一转镜头同一帧就跟上，零滞后
+      v._cx = v._cy = v._cz = undefined;
+      camera.position.set(v.x - fx * 5.2, (v.y || 0) + 2.05, v.z - fz * 5.2);
+      camPitch = PLAYER.pitch; camYaw = v.yaw + PLAYER.driveLook; camRoll = 0;
     } else {
-      if (v._cx !== undefined) v._cx = v._cy = v._cz = undefined;
-      camera.position.set(
-        v.x + rx * cfg.seatR + fx * cfg.seatF + shakeX,
-        (v.y || 0) + cfg.seatY + bob + shakeY,
-        v.z + rz * cfg.seatR + fz * cfg.seatF
-      );
+      // 车辆座舱视角：刚性固定在驾驶座，随车身俯仰/侧倾/漂移角完全同步，不滞后、不甩尾错位
+      v._cx = v._cy = v._cz = undefined;
+      const ce = new THREE.Euler(v.pitch || 0, v.yaw + (v.driftAmt || 0) * 1.7, v.roll || 0, 'YXZ');
+      const off = new THREE.Vector3(cfg.seatR || 0, cfg.seatY || 1.5, -(cfg.seatF || 0)).applyEuler(ce);
+      camera.position.set(v.x + off.x + shakeX, (v.y || 0) + off.y + shakeY, v.z + off.z);
+      camPitch = PLAYER.pitch + (v.pitch || 0) * 0.6;
+      camYaw = v.yaw + (v.driftAmt || 0) * 1.7 + PLAYER.driveLook;
+      camRoll = 0;
+      PLAYER.yaw = camYaw;
     }
   }
-
-  // 后坐力恢复
+  if (!camCustom) camera.rotation.set(camPitch, camYaw + (PLAYER.recoilYaw || 0), camRoll, 'YXZ');
   PLAYER.recoil = lerp(PLAYER.recoil, 0, Math.min(1, dt * 9));
   PLAYER.recoilYaw = lerp(PLAYER.recoilYaw, 0, Math.min(1, dt * 9));
-  const recoilPitch = PLAYER.recoil, recoilYaw = PLAYER.recoilYaw;
-  camera.rotation.set(PLAYER.pitch + recoilPitch, PLAYER.yaw + recoilYaw, camRoll, 'YXZ');
 
   // FOV
   const adsFov = adsFovNow();
@@ -4001,7 +4282,7 @@ function updatePlayer(dt) {
   const swayX = Math.sin(PLAYER.bobT * 0.8) * 0.006 * PLAYER.moveAmt + (PLAYER.adsAmt > 0.3 ? Math.sin(G.t * 1.1) * 0.004 : 0);
   const swayY = Math.cos(PLAYER.bobT * 1.6) * 0.005 * PLAYER.moveAmt;
   if (gunRig) {
-    gunRig.visible = !PLAYER.driving || !!(WPN.cfg && WPN.cfg.vehOK);
+    gunRig.visible = (!PLAYER.driving || !!(WPN.cfg && WPN.cfg.vehOK)) && !(PLAYER.driving && PLAYER.driving.cfg && PLAYER.driving.cfg.fly && Math.abs(PLAYER.driveLook || 0) > 1.45);
     gunRig.position.set(
       lerp(hipX, adsX, PLAYER.adsAmt) + swayX,
       lerp(hipY, adsY, PLAYER.adsAmt) + swayY - WPN.kick * 0.0015,
@@ -4052,13 +4333,12 @@ function updatePlayer(dt) {
 
 /* ---------------- 载具 ---------------- */
 function findNearVehicle() {
-  let best = null, bd = 3.2;
+  let best = null, bd = 1e9;
   for (const v of VEHICLES) {
     if (v.dead || v.ai) continue;
     const lim = (v.cfg && v.cfg.fly) ? 7.5 : 3.2;
     const d = dist2(PLAYER.pos.x, PLAYER.pos.z, v.x, v.z);
-    if (d < lim && d < bd) { bd = d; best = v; }
-    else if (d < lim && !best) { bd = Math.min(bd, d); best = v; }
+    if (d < lim && d / lim < bd) { bd = d / lim; best = v; }
   }
   return best;
 }
@@ -4070,6 +4350,7 @@ function updatePickups(dt) {
     p.t += dt;
     p.mesh.position.y = (p.baseY || 0) + Math.sin(p.t * 1.8) * 0.05;
     p.ring.rotation.z += dt * 0.9;
+    if (p.mesh.userData && p.mesh.userData.gem) { p.mesh.userData.gem.rotation.y += dt * 2.4; }
     const d = dist2(PLAYER.pos.x, PLAYER.pos.z, p.x, p.z);
     if (d < 1.8 && Math.abs(PLAYER.pos.y - (p.baseY || 0)) < 1.4 && !PLAYER.driving && PLAYER.alive) {
       if (applyPickup(p)) {
@@ -4133,7 +4414,6 @@ function blockedPoint(x, z, y) {
 
 function toggleVehicle() {
   if (PLAYER.driving) { exitVehicle(); return; }
-  if (nearElevator()) { useElevator(); return; }
   const v = findNearVehicle();
   if (!v) return;
   PLAYER.driving = v;
@@ -4142,7 +4422,8 @@ function toggleVehicle() {
   v.occupied = true;
   if (v.mesh) v.mesh.visible = true;
   DRIVE.steer = 0; DRIVE.active = false;
-  if (v.cfg && v.cfg.fly) { DRIVE.thr = v.throttle || 0; DRIVE.active = true; v.aiPilot = null; } else DRIVE.thr = 0;
+  for (const el of ELEVATORS) el.carryPlayer = false;
+  if (v.cfg && v.cfg.fly) { DRIVE.thr = v.throttle || 0; DRIVE.active = true; DRIVE.tOn = false; v.aiPilot = null; v.roll = 0; v.vy = v.vy || 0; } else DRIVE.thr = 0;
   if (typeof cockpit !== 'undefined' && cockpit) cockpit.visible = false;
   if (!WPN.cfg.vehOK && WPN.owned.pistol) equipWeapon('pistol', true);
   PLAYER.ads = false;
@@ -4167,7 +4448,8 @@ function toggleVehicle() {
   refreshVehicleHud();
   setDriveUI(true);
   Sfx.ui();
-  toast('已进入 ' + v.name + ' · 车内只可用手枪' + (v.cfg.seats > 1 ? ' · 座位 ' + v.cfg.seats : ''));
+  if (v.cfg.fly) toast('已上 ' + v.name + ' · 右侧油门滑杆管速度（保持不归零）· 摇杆管机头上仰/下俯/左右倾', 3600);
+  else toast('已进入 ' + v.name + ' · 车内只可用手枪' + (v.cfg.seats > 1 ? ' · 座位 ' + v.cfg.seats : ''));
 }
 
 function exitVehicle() {
@@ -4219,7 +4501,7 @@ function setDriveUI(on) {
   const dp = document.getElementById('drivePad');
   const plane = !!(on && PLAYER.driving && PLAYER.driving.cfg && PLAYER.driving.cfg.fly);
   const joyLabel = document.getElementById('joyLabel');
-  if (joyLabel) joyLabel.textContent = plane ? '飞行摇杆' : (on ? '驾驶摇杆' : '移动');
+  if (joyLabel) joyLabel.textContent = plane ? '机头摇杆' : (on ? '驾驶摇杆' : '移动');
   const viewBtn = document.getElementById('viewBtn');
   if (viewBtn) viewBtn.textContent = on && PLAYER.driving && PLAYER.driving.camOut ? '机内视角' : '机外视角';
   if (pad) pad.classList.toggle('on', false);
@@ -4228,7 +4510,7 @@ function setDriveUI(on) {
   if (st) st.style.display = plane ? 'none' : 'block';
   const stTag = document.getElementById('steerTag');
   if (stTag) stTag.style.display = plane ? 'none' : 'block';
-  if (md) md.textContent = plane ? '油门保持 · 摇杆拉升/下降' : '前推满油门 · 后拉倒车 · 左右转向';
+  if (md) md.textContent = plane ? '油门管速度（松手保持）\n摇杆：上仰/下俯·左右横滚\nPgUp/PgDn 或滚轮微调油门' : '前推满油门 · 后拉倒车 · 左右转向';
   document.body.classList.toggle('drive', !!on);
   document.body.classList.toggle('drive-plane', plane);
   document.body.classList.toggle('drive-car', !!on && !plane);
@@ -4303,117 +4585,176 @@ function crashPlane(v) {
     resolveCircle(PLAYER.pos, 0.4);
     damagePlayer(400, v.x, v.z, true);
     setDriveUI(false); refreshVehicleBtn(); refreshVehicleHud();
-    toast('坠机 · 机体解体');
+    toast(G.hpMode === 'finite' ? '坠机 · 机体解体，血条归零' : '坠机 · 机体解体');
   }
 }
 
-function updatePlane(dt, v, mx, my) {
+function updatePlane(dt, v, mx, my, kx, ky) {
   const cfg = v.cfg;
+  const ud = (v.mesh && v.mesh.userData) || {};
+  const prevX = v.x, prevY = v.y || 0, prevZ = v.z;
+
+  // 键盘：W/S 或 ↑/↓ 管俯仰，←/→ 管横滚；PgUp/PgDn（或 + / -）微调油门
+  if (kx) mx = clamp(kx, -1, 1);
+  if (ky) my = clamp(ky, -1, 1);
+  if (input.keys['pageup'] || input.keys['='] || input.keys['+']) DRIVE.thr = clamp(DRIVE.thr + dt * 0.5, 0, 1);
+  if (input.keys['pagedown'] || input.keys['-']) DRIVE.thr = clamp(DRIVE.thr - dt * 0.5, 0, 1);
+
+  // 摇杆只负责姿态：pin>0 机头上仰、pin<0 机头下俯；bankIn>0 向右压坡度
+  let pin = clamp(my, -1, 1), bankIn = clamp(mx, -1, 1);
+  if (Math.abs(pin) < 0.10) pin = 0; else pin = (pin - Math.sign(pin) * 0.10) / 0.90;
+  if (Math.abs(bankIn) < 0.10) bankIn = 0; else bankIn = (bankIn - Math.sign(bankIn) * 0.10) / 0.90;
+
   if (v.aiPilot && !v.aiPilot.alive) v.aiPilot = null;
 
-  let pin = clamp(my, -1, 1), rollIn = clamp(mx, -1, 1);
-  // 摇杆死区：手指轻微抖动不再持续传到机身
-  if (Math.abs(pin) < 0.12) pin = 0; else pin = (pin - Math.sign(pin) * 0.12) / 0.88;
-  if (Math.abs(rollIn) < 0.12) rollIn = 0; else rollIn = (rollIn - Math.sign(rollIn) * 0.12) / 0.88;
-
   if (v.aiPilot) {
-    // 队友驾驶：起飞、爬升到约 55m、贴边自动转回中心
-    if (v.onGround) { v.throttle = 1; pin = 1; rollIn = 0; }
-    else if (v.speed >= cfg.takeoff) {
-      const targetAlt = Math.max(terrainH(v.x, v.z) + 26, 55);
-      pin = clamp((targetAlt - v.y) * 0.012 - v.vy * 0.045, -0.5, 0.5);
-      if (v.speed < cfg.stall + 5) { pin = -0.35; v.throttle = 1; }
-      else v.throttle = clamp(0.62 + (targetAlt - v.y) * 0.004, 0.45, 0.92);
-      const dist = Math.hypot(v.x, v.z);
-      if (dist > 120) {
+    // 队友驾驶：自动加油门起飞、爬升到巡航高度、绕场平飞（油门也由 AI 设，滑杆同步显示）
+    const targetAlt = Math.max(terrainH(v.x, v.z) + 35, 60);
+    if (v.onGround) { v.throttle = 0.95; pin = v.speed > cfg.takeoff * 0.95 ? 0.55 : 0; }
+    else {
+      v.throttle = clamp(0.66 + (targetAlt - v.y) * 0.006 + (v.pitch < 0.08 ? 0.08 : 0), 0.45, 0.95);
+      pin = clamp(0.22 + (targetAlt - v.y) * 0.008 - v.vy * 0.07, -0.35, 0.75);
+    }
+    const dist = Math.hypot(v.x, v.z);
+    if (!v.onGround) {
+      if (dist > 130) {
         const want = Math.atan2(v.x, v.z);
-        let d = ((want - v.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-        rollIn = clamp(d * 1.2, -0.55, 0.55);
-      } else rollIn = 0.16;
-    } else { v.throttle = 1; pin = 1; rollIn = 0; }
-  } else if (DRIVE.active) {
-    // 摇杆前推也能加油门（手机只靠摇杆就能起飞），右侧油门滑杆优先
-    const stickThr = pin > 0.06 ? pin : 0;
-    const want = clamp(Math.max(DRIVE.thr, stickThr), 0, 1);
-    if (want >= v.throttle) v.throttle = Math.min(want, v.throttle + dt * 1.4);
-    else if (v.onGround) v.throttle = Math.max(want, v.throttle - dt * 0.5);
-    else v.throttle = Math.max(want, v.throttle - dt * 0.06);   // 空中松手几乎保持，不自动收回 0
-  }
-  else if (pin > 0.08) v.throttle = clamp(v.throttle + dt * 0.8, 0, 1);
-  else if (pin < -0.08) v.throttle = clamp(v.throttle - dt * 0.8, 0, 1);
-
-  const target = v.throttle * cfg.maxF;
-  const tau = target > v.speed ? cfg.accT : 5.5;
-  v.speed += (target - v.speed) * Math.min(1, dt / tau);
-  if (v.speed < 0) v.speed = 0;
-
-  if (v.onGround) {
-    v.pitch = lerp(v.pitch, 0, Math.min(1, dt * 4));
-    v.roll = lerp(v.roll, rollIn * 0.3, Math.min(1, dt * 3));
-    v.yaw += (rollIn * 0.5) * dt * clamp(v.speed / 25, 0, 1);
+        const d = ((want - v.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        bankIn = clamp(-d * 1.5, -0.55, 0.55);
+      } else bankIn = 0.16;
+    } else bankIn = 0;
+    DRIVE.thr = v.throttle;
   } else {
-    // 不推杆时缓慢回平，避免松手后仍持续点头
-    const pr = pin === 0 ? 0.7 : 1.6;
-    v.pitch = lerp(v.pitch, pin * 0.5, Math.min(1, dt * pr));
-    v.roll = lerp(v.roll, rollIn * 0.55, Math.min(1, dt * 2.6));
-    v.yaw += v.roll * 1.2 * dt * clamp(v.speed / 38, 0.35, 1.2);
+    // 人类驾驶：油门只由油门滑杆决定（滑杆位置保持不归零），摇杆完全不碰油门！
+    // v.throttle 平滑追随滑杆设定值（发动机功率响应约 0.3 秒）
+    v.throttle += (clamp(DRIVE.thr, 0, 1) - v.throttle) * Math.min(1, dt * 4.2);
+    if (Math.abs(DRIVE.thr - v.throttle) < 0.002) v.throttle = DRIVE.thr;
   }
 
+  // ---- 空速：推力（油门） vs 阻力（随速度平方）+ 爬升诱导阻力 + 俯冲重力增速 ----
+  const maxL = cfg.maxF; // 62? 当前 60 m/s 平飞满油门极速
+  const kDrag = 5.2 / (maxL * maxL);
+  let acc = 5.2 * v.throttle - kDrag * v.speed * v.speed;
+  if (v.onGround) acc -= 0.32 + (v.throttle < 0.04 ? 0.9 : 0); // 地面滚阻与刹车阻力
+  acc -= Math.max(0, v.pitch) * 5.5 * clamp(v.speed / 25, 0.2, 1); // 拉大仰角会掉速度
+  if (!v.onGround) acc += Math.max(0, -v.pitch) * 5.8;             // 俯冲获得速度（陡俯冲才会超速）
+  acc -= Math.abs(v.roll) * 0.8;                                     // 压坡度转弯掉一点速度
+  v.speed = Math.max(0, v.speed + acc * dt);
+
+  // ---- 姿态（C172 很稳，松杆有回平趋势，角度都在真实教练机范围） ----
+  if (v.onGround) {
+    // 地面：主轮接地，速度够起飞速度后轻抬前轮（rotation 约 4°~9°），不会机头插地
+    const rotAssist = v.speed >= cfg.takeoff ? 0.065 : 0;
+    const wantPitch = clamp(Math.max(0, pin) * 0.14 + rotAssist, 0, 0.17);
+    v.pitch = lerp(v.pitch, wantPitch, Math.min(1, dt * 3.0));
+    v.roll = lerp(v.roll, 0, Math.min(1, dt * 5));
+    // 前轮转向：右推摇杆向右转（yaw 减小为右转）
+    v.yaw -= bankIn * 0.62 * clamp(v.speed / 6, 0, 1) * dt;
+  } else {
+    // 空中：摇杆控制目标俯仰角（最大约 ±16°），松开摇杆缓慢回平
+    const maxPitch = 0.28;
+    const wantPitch = pin * maxPitch;
+    const rate = pin === 0 ? 1.1 : 2.2;
+    v.pitch += (wantPitch - v.pitch) * Math.min(1, dt * rate);
+    // 横滚：右推右倾（roll>0），松手回平
+    const wantRoll = bankIn * 0.52; // 最大约 30° 坡度
+    v.roll = lerp(v.roll, wantRoll, Math.min(1, dt * 2.8));
+    // 协调转弯：右坡度（roll>0）向右转（yaw 减小）
+    v.yaw -= v.roll * 0.58 * clamp(v.speed / 34, 0.35, 1.2) * dt;
+  }
+  v.yaw = ((v.yaw + Math.PI) % TAU + TAU) % TAU - Math.PI;
+
+  // ---- 位移 ----
   const fx = -Math.sin(v.yaw), fz = -Math.cos(v.yaw);
-  v.x += fx * v.speed * dt;
-  v.z += fz * v.speed * dt;
+  const hSpd = v.speed * Math.cos(v.pitch);
+  v.x += fx * hSpd * dt;
+  v.z += fz * hSpd * dt;
   const gy = terrainH(v.x, v.z);
 
   if (v.onGround) {
-    // 地面高度平滑，滑跑经过起伏地形时镜头不再一顿一顿
-    v.y += (gy - v.y) * Math.min(1, dt * 10);
+    v.y = lerp(v.y, gy, Math.min(1, dt * 16));
     v.vy = 0;
-    if (v.speed > cfg.takeoff && pin > 0.15) {
-      v.onGround = false; v.y = gy + 2.2; v.vy = 3.4; v.pitch = Math.max(v.pitch, 0.2);
-      toast('已离地 · 注意失速速度');
+    // 速度达到起飞速度且前轮已抬起：自然离地（不瞬移、不弹飞）
+    if (v.speed >= cfg.takeoff && v.pitch >= 0.045) {
+      v.onGround = false;
+      v.y = gy + 0.05;
+      v.vy = 0.5;
+      toast('已离地 · 油门管速度，后拉/上推摇杆保持爬升姿态', 2000);
     }
   } else {
     const stall = v.speed < cfg.stall;
-    let tv = Math.sin(v.pitch) * v.speed * 0.62 - 1.6;
-    if (stall) { tv = -8.2; v.pitch = lerp(v.pitch, -0.24, Math.min(1, dt * 1.8)); }
-    v.vy += (tv - v.vy) * Math.min(1, dt * 1.8);
-    v.vy = clamp(v.vy, -12, 8);
+    const agl = v.y - gy; // 离地高度
+    const groundEffect = agl < 6 ? (1 - Math.max(0, agl) / 6) * 1.35 : 0; // 地面效应托举
+    let targetVy = v.speed * Math.sin(v.pitch) * 0.92 + (v.speed - 34) * 0.16 - 0.35 - Math.abs(v.roll) * 1.5 + groundEffect;
+    if (stall) {
+      targetVy = -6.8;
+      // 失速时小幅低机头改出（最大约 -6°，不再猛扎头）
+      v.pitch = lerp(v.pitch, -0.11, Math.min(1, dt * 1.4));
+    }
+    v.vy += (targetVy - v.vy) * Math.min(1, dt * 1.7);
+    v.vy = clamp(v.vy, -12, 9);
     v.y += v.vy * dt;
-    if (v.y <= gy + 0.35) {
-      if (v.vy < -7 || v.speed > 62) { crashPlane(v); return; }
+    if (v.y <= gy + 0.04) {
+      // 快速砸地 / 大角度俯冲撞地 / 严重带坡度触地 → 坠毁散架（有限生命血条归零）
+      if (v.vy < -5.8 || v.pitch < -0.30 || Math.abs(v.roll) > 0.62 || v.speed > 60) {
+        v.y = gy;
+        crashPlane(v);
+        return;
+      }
+      // 缓慢接地 → 平稳着陆，可继续滑跑起飞
       v.y = gy; v.vy = 0; v.onGround = true;
-      v.pitch = lerp(v.pitch, 0, 0.4);
-      refreshVehicleHud(); toast('平稳着陆 · 可继续滑跑起飞', 1400);
+      v.roll *= 0.3;
+      Sfx.step();
+      refreshVehicleHud();
+      toast('平稳着陆 · 可继续滑跑起飞（收油门减速）', 1800);
     }
   }
 
+  // 超速解体：只有俯冲或极端情况速度才会超过 vmax+8
   if (v.speed > cfg.vmax + 8) {
-    v.hp -= (v.speed - (cfg.vmax + 8)) * dt * 22;
+    v.hp -= (v.speed - (cfg.vmax + 8)) * dt * 20;
     if (v.hp <= 0 || v.speed > cfg.vmax + 18) { crashPlane(v); return; }
   }
-  // 地图边界：飞机不直接坠毁，贴边自动掉头，避免大地图飞几秒就撞边界
-  const B = 236;
+
+  // 地图边界：柔和自动转向回场，不猛压坡度
+  const B = 230;
   let edge = false;
   if (v.x > B) { v.x = B; edge = true; } else if (v.x < -B) { v.x = -B; edge = true; }
   if (v.z > B) { v.z = B; edge = true; } else if (v.z < -B) { v.z = -B; edge = true; }
   if (edge) {
-    const want = Math.atan2(v.x, v.z);
+    const want = Math.atan2(v.x, v.z); // 朝地图中心的前进航向（fwd=(-sin yaw,-cos yaw)，指向(-x,-z)需 yaw=atan2(x,z)）
     let d = ((want - v.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    v.yaw += clamp(d, -1, 1) * Math.min(1, dt * 2.2);
-    v.roll = lerp(v.roll, clamp(d, -0.6, 0.6), Math.min(1, dt * 2));
-    if (!v._edgeT || performance.now() - v._edgeT > 3000) { v._edgeT = performance.now(); toast('已到地图边界 · 自动转向'); }
+    v.yaw += clamp(d, -0.8, 0.8) * Math.min(1, dt * 1.6);
+    if (!v._edgeT || performance.now() - v._edgeT > 4000) { v._edgeT = performance.now(); toast('接近地图边界 · 自动转向回场'); }
   }
 
+  // ---- 应用到三维模型：外层 g 只管位置与航向，内层 att 绕重心做俯仰/横滚 ----
+  // rotation.x = +v.pitch：机头朝 -Z，Rx(+pitch) 使机头向上抬起（修复旧版机头朝下却在爬升的符号错误）
   v.mesh.position.set(v.x, v.y, v.z);
-  v.mesh.rotation.set(-v.pitch, v.yaw, v.roll, 'YXZ');
+  v.mesh.rotation.set(0, v.yaw, 0);
+  if (ud.att) ud.att.rotation.set(v.pitch, 0, -v.roll, 'YXZ');
   v.steer = v.roll;
+
+  // ---- 动态细节：螺旋桨、驾驶盘、油门杆、地平仪联动 ----
+  if (ud.prop) ud.prop.rotation.z -= dt * (6 + v.throttle * 105 + v.speed * 0.6);
+  if (ud.propDisc) ud.propDisc.visible = v.throttle > 0.18;
+  const yokeZ = -1.12 - pin * 0.075, yokeRot = -bankIn * 0.62;
+  if (ud.yokeP) { ud.yokeP.position.z = yokeZ; ud.yokeP.rotation.z = yokeRot; }
+  if (ud.yokeC) { ud.yokeC.position.z = yokeZ; ud.yokeC.rotation.z = yokeRot; }
+  if (ud.thrLever) ud.thrLever.rotation.x = (0.5 - v.throttle) * 0.95;
+  if (ud.horizon) { ud.horizon.position.y = 1.70 - v.pitch * 0.05; ud.horizon.rotation.z = -v.roll; }
+
+  // 玩家位置与机身同步（AI 瞄准、音效、落地判定都依赖 PLAYER.pos）
+  PLAYER.pos.set(v.x, v.y, v.z);
+  PLAYER.yaw = v.yaw + PLAYER.driveLook;
+  v.mesh.updateMatrixWorld(true);
 }
 
 function updateVehicle(dt, mx, my, kx, ky) {
   const v = PLAYER.driving;
   if (!v || v.dead) return;
   const cfg = v.cfg || VEH_TYPES.suv;
-  if (cfg.fly) return updatePlane(dt, v, mx, my);
+  if (cfg.fly) return updatePlane(dt, v, mx, my, kx, ky);
 
   // 车辆单杆：左右 = 转向，前推 = 满油门，后拉 = 倒车到底，松手回中
   let steerIn = mx, thr = my;
@@ -5205,9 +5546,9 @@ function applyPickup(p) {
     const tier = p.type === 'scope_high' ? 'high' : 'mid';
     if (SCOPE.unlocked[tier]) {
       const give = (WPN.key === 'knife' || !WPN.spareMags[WPN.key]) ? 'rifle' : WPN.key;
-      WPN.spareMags[give] += 1;
+      WPN.spareMags[give] += 2;
       refreshAmmo(); renderBag(); Sfx.ui();
-      toast('材料箱里的' + SCOPE_TIERS[tier].label + '已拥有 · 换成 1 个弹匣');
+      toast('已解锁过' + SCOPE_TIERS[tier].label + '（步枪/机枪通用切换）· 本箱补给 2 个弹匣');
       return true;
     }
     SCOPE.unlocked[tier] = true;
@@ -5264,7 +5605,7 @@ function renderBag() {
       for (const t of ['low', 'mid', 'high']) {
         const ul = !!SCOPE.unlocked[t];
         const cur = (WPN.scopes[k] || 'low') === t;
-        scopeChips += '<button class="scopeP ' + (cur ? 'on' : '') + (ul ? '' : ' lock') + '" data-w="' + k + '" data-scope="' + t + '">' + SCOPE_TIERS[t].label + '</button>';
+        scopeChips += '<button class="scopeP ' + (cur ? 'on' : '') + (ul ? '' : ' lock') + '" data-w="' + k + '" data-scope="' + t + '">' + (ul ? '' : '·') + SCOPE_TIERS[t].label + '</button>';
       }
       scopeChips += '</span>';
     }
@@ -5275,6 +5616,7 @@ function renderBag() {
   }
   html += '<div class="bagRow" data-m="1"><span class="nm">营养液<small>恢复体力（有限生命时有效）</small></span>' +
     '<span class="cnt">× ' + BAG.medkit + '</span><span class="cft">点击使用</span></div>';
+  html += '<div style="font-size:10px;color:rgba(239,231,214,.55);padding:4px 2px 2px;line-height:1.5">倍镜解锁后步枪、机关枪都能随时切换，不消耗个数。地图上有大量带蓝色光柱的中倍/高倍材料箱（出生点附近就有），找到开箱即解锁。</div>';
   list.innerHTML = html;
 }
 function toggleBag(force) {
@@ -5398,12 +5740,9 @@ function refreshVehicleBtn() {
     btnEnter.textContent = (drv.cfg && drv.cfg.fly) ? '下飞机' : '下车';
     return;
   }
-  if (nearElevator()) { btnEnter.classList.add('show'); btnEnter.textContent = '乘电梯'; }
-  else {
-    const v = findNearVehicle();
-    if (v) { btnEnter.classList.add('show'); btnEnter.textContent = (v.cfg && v.cfg.fly) ? '上飞机' : '上车'; }
-    else btnEnter.classList.remove('show');
-  }
+  const v = findNearVehicle();
+  if (v) { btnEnter.classList.add('show'); btnEnter.textContent = (v.cfg && v.cfg.fly) ? '上飞机' : '上车'; }
+  else btnEnter.classList.remove('show');
 }
 
 function showInteract(on, text, pct) {
@@ -5700,6 +6039,51 @@ function applyQuality() {
   onResize();
 }
 
+/* 中倍/高倍镜材料箱大量投放：出生点附近保底一圈，全图再均匀散布（避开墙、箱子与水面） */
+function spawnExtraScopes(def, sp) {
+  const spotFree = (x, z) => {
+    const y0 = terrainH(x, z);
+    if (y0 < -0.45) return false;
+    for (let i = 0; i < COL.length; i++) {
+      const c = COL[i];
+      if (c.dead) continue;
+      if (x > c.minx - 0.85 && x < c.maxx + 0.85 && z > c.minz - 0.85 && z < c.maxz + 0.85 && c.miny < y0 + 1.3 && c.maxy > y0 + 0.1) return false;
+    }
+    return true;
+  };
+  const place = (bx, bz, type) => {
+    for (let t = 0; t < 16; t++) {
+      const rad = t === 0 ? 0 : 1.0 + t * 0.85;
+      const ang = rand(0, TAU);
+      const x = bx + Math.cos(ang) * rad, z = bz + Math.sin(ang) * rad;
+      let overlap = false;
+      for (const p of PICKUPS) { if (Math.hypot(p.x - x, p.z - z) < 2.4) { overlap = true; break; } }
+      if (overlap) continue;
+      if (spotFree(x, z)) { buildPickup(x, z, type); return true; }
+    }
+    return false;
+  };
+  // 出生点周围 4 圈，每圈 4 个：中倍、高倍交替，走十几米就能看到蓝柱
+  const nearRings = [[14, 'scope_mid'], [21, 'scope_high'], [28, 'scope_mid'], [36, 'scope_high']];
+  for (let ri = 0; ri < nearRings.length; ri++) {
+    const r = nearRings[ri][0], tp = nearRings[ri][1];
+    for (let k = 0; k < 4; k++) {
+      const a = ri * 0.72 + k * (Math.PI / 2) + 0.45;
+      place(sp.x + Math.cos(a) * r, sp.z + Math.sin(a) * r, tp);
+    }
+  }
+  // 全图再补：中倍 14 个、高倍 14 个
+  let midN = 0, hiN = 0, guard = 0;
+  while ((midN < 14 || hiN < 14) && guard++ < 1200) {
+    const a = rand(0, TAU), r = rand(42, 165);
+    const wantMid = midN <= hiN;
+    if (wantMid && midN >= 14) continue;
+    if (!wantMid && hiN >= 14) continue;
+    const tp = wantMid ? 'scope_mid' : 'scope_high';
+    if (place(Math.cos(a) * r, Math.sin(a) * r, tp)) { if (wantMid) midN++; else hiN++; }
+  }
+}
+
 function startGame() {
   Sfx.init(); Sfx.resume();
   G.kills = 0; G.shots = 0; G.hits = 0; G.endAt = 0; G._talkT = 0; G._lastFiveWarn = false;
@@ -5733,6 +6117,9 @@ function startGame() {
   PLAYER.pos.set(sp.x, 0, sp.z);
   PLAYER.yaw = sp.yaw; PLAYER.pitch = 0;
   resolveCircle(PLAYER.pos, 0.4);
+  PLAYER.liftLock = null;
+  spawnExtraScopes(built.def, sp);
+  DRIVE.thr = 0; DRIVE.steer = 0; DRIVE.active = false; DRIVE.tOn = false;
 
   // 武器
   WPN.owned = { pistol: true, rifle: true, shotgun: false, mg: false, knife: true };
@@ -5825,19 +6212,7 @@ function appLocal(cx, cy) {
   if (document.body.classList.contains('spin')) return [cy - r.top, r.right - cx];
   return [cx - r.left, cy - r.top];
 }
-/* 摇杆跟手：把摇杆环挪到手指按下的位置 */
-function joyFollow(cx, cy) {
-  const jb = document.getElementById('joyBase');
-  if (!jb) return;
-  jb.style.transform = '';
-  const br = jb.getBoundingClientRect();
-  const p = appLocal(cx, cy), q = appLocal(br.left + br.width / 2, br.top + br.height / 2);
-  let dx = p[0] - q[0], dy = p[1] - q[1];
-  const lim = 92;
-  dx = Math.max(-lim, Math.min(lim, dx));
-  dy = Math.max(-lim, Math.min(lim, dy));
-  jb.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
-}
+/* 摇杆位置固定：只有按在摇杆圆环内（含少量外扩边缘）才算摇杆，其它任何位置都是转视角 */
 
 /* 画面被整体旋转（body.spin）时，把指针位移换算回画面坐标 */
 function lookDelta(dx, dy) {
@@ -5874,8 +6249,13 @@ function bindInput() {
   };
   const liftUp = document.getElementById('liftUp');
   const liftDown = document.getElementById('liftDown');
-  if (liftUp) liftUp.addEventListener('click', () => useElevator(1));
-  if (liftDown) liftDown.addEventListener('click', () => useElevator(-1));
+  const bindLiftBtn = (el, dir) => {
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (G.mode === 'play') useElevator(dir); }, { passive: false });
+    el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); });
+  };
+  bindLiftBtn(liftUp, 1);
+  bindLiftBtn(liftDown, -1);
   if (landBtn) landBtn.addEventListener('click', goLandscape);
   const rhPort = document.getElementById('rhPort');
   if (rhPort) rhPort.addEventListener('click', () => { const rh = document.getElementById('rotateHint'); if (rh) rh.style.display = 'none'; });
@@ -5893,14 +6273,15 @@ function bindInput() {
     if (G.mode !== 'play') return;
     if (!isTouch(e)) return;
     e.preventDefault();
-    // 摇杆：步行移动；飞机拉升/下降与压坡；车辆单杆驾驶。左下角整块区域都算摇杆，按到哪摇杆就在哪
-    const jr = joyBase.getBoundingClientRect();
-    let inJoy = e.clientX >= jr.left - 24 && e.clientX <= jr.right + 24 && e.clientY >= jr.top - 24 && e.clientY <= jr.bottom + 24;
-    if (!inJoy) {
-      const W = viewW(), H = viewH();
-      const lx = document.body.classList.contains('spin') ? (H - e.clientY) : e.clientX;
-      const ly = document.body.classList.contains('spin') ? e.clientX : e.clientY;
-      inJoy = lx < W * 0.46 && ly > H * 0.40;
+    // 只有固定摇杆圆环（向外宽容 18px）内按下才算摇杆；左半屏其它位置一律是拖动视角
+    const br = joyBase.getBoundingClientRect();
+    let inJoy = false;
+    if (br.width > 2 && br.height > 2) {
+      const q1 = appLocal(br.left, br.top), q2 = appLocal(br.right, br.bottom);
+      const jx = (q1[0] + q2[0]) / 2, jy = (q1[1] + q2[1]) / 2;
+      const rad = Math.max(Math.abs(q2[0] - q1[0]), Math.abs(q2[1] - q1[1])) / 2 + 18;
+      const pl = appLocal(e.clientX, e.clientY);
+      inJoy = Math.hypot(pl[0] - jx, pl[1] - jy) <= rad;
     }
     if (inJoy && input.joyId === null) {
       input.joyId = e.pointerId;
@@ -5909,12 +6290,11 @@ function bindInput() {
       input.mx = 0; input.my = 0; input.joyX = 0; input.joyY = 0;
       joyBase.classList.add('act');
       joyKnob.style.transform = 'translate(0px,0px)';
-      // 让摇杆环跟到手指上，避免固定位置偏出拇指范围
-      if (typeof joyFollow === 'function') joyFollow(e.clientX, e.clientY);
     } else if (input.lookId === null) {
       input.lookId = e.pointerId;
       input.lookX = e.clientX; input.lookY = e.clientY;
       input.lookScale = 0.0105;
+      G._lookHoldT = 0.8;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     }
   }, { passive: false });
@@ -5935,6 +6315,7 @@ function bindInput() {
       const ld = lookDelta(e.clientX - input.lookX, e.clientY - input.lookY);
       input.lookDX += ld[0]; input.lookDY += ld[1];
       input.lookX = e.clientX; input.lookY = e.clientY;
+      G._lookHoldT = 0.8;
     }
   }, { passive: false });
 
@@ -5954,6 +6335,8 @@ function bindInput() {
     input.mx = 0; input.my = 0; input.fire = false;
     input.joyId = null; input.lookId = null;
     joyBase.classList.remove('act');
+    joyKnob.style.transform = 'translate(0,0)';
+    input.holdFire = false; input.holdT = 0;
   });
 
   /* 鼠标 / 键盘（桌面调试用） */
@@ -5977,7 +6360,7 @@ function bindInput() {
     if (!kbSeen) {
       kbSeen = true;
       const bar = document.getElementById('hintBar');
-      if (bar) bar.textContent = 'W/S 前后 · ←→ 平移 · 左键单击射击 · 拖动转身 · 空格跳跃/翻窗 · A 开镜 · B 背包 · C 载具 · D 换弹 · E 蹲下 · F 趴下';
+      if (bar) bar.textContent = 'W/S 前后(飞行俯仰) · ←→ 平移/压坡 · 单击射击 · 拖动视角 · 空格跳/翻窗 · A开镜 B背包 C载具 D换弹 E蹲 F趴 · 飞行PgUp/PgDn油门';
       if (G.mode === 'play') toast('键位：A 开镜 · B 背包 · C 载具 · D 换弹 · E 蹲下 · F 趴下 · 空格跳/翻窗');
       showKeyLegend(true);
     }
@@ -6002,11 +6385,15 @@ function bindInput() {
   const endDrag = () => { dragging = false; dragBtn = -1; };
   canvas.addEventListener('mousedown', (e) => {
     if (G.mode !== 'play') return;
-    if (e.button === 2) { toggleAds(); return; }
+    if (e.button === 2) {
+      if (PLAYER.driving) { PLAYER.driveLook = 0; PLAYER.pitch = 0; G._lookHoldT = 0; toast('驾驶视角已回正', 900); }
+      else toggleAds();
+      return;
+    }
     if (e.button !== 0) return;
-    if (PLAYER.driving) { dragging = false; return; }
     dragging = true; dragBtn = 0; dragX = e.clientX; dragY = e.clientY; dragDist = 0;
-    input.holdFire = true; input.holdT = 0;
+    if (!PLAYER.driving) { input.holdFire = true; input.holdT = 0; }
+    else { input.holdFire = false; input.holdT = 0; }
   });
   window.addEventListener('mousemove', (e) => {
     if (!dragging || G.mode !== 'play') return;
@@ -6014,13 +6401,14 @@ function bindInput() {
     dragDist += Math.abs(dx) + Math.abs(dy);
     dragX = e.clientX; dragY = e.clientY;
     if (dragDist > 8) { input.holdFire = false; input.holdT = 0; input.fire = false; }
+    G._lookHoldT = 0.8;
     const d = lookDelta(dx, dy);
     input.lookDX += d[0]; input.lookDY += d[1];
     input.lookScale = 0.0036;
   });
   window.addEventListener('mouseup', (e) => {
-    if (dragging && dragBtn === 0 && e.button === 0 && dragDist <= 8 && G.mode === 'play' && !PLAYER.driving) {
-      input.shot = (input.shot | 0) + 1;   // 单击：只打一发，拖动绝不开枪
+    if (dragging && dragBtn === 0 && e.button === 0 && dragDist <= 8 && G.mode === 'play') {
+      input.shot = (input.shot | 0) + 1;   // 单击：只打一发，拖动绝不开枪（车内仅限手枪）
     }
     input.holdFire = false; input.holdT = 0; input.fire = false;
     endDrag();
@@ -6289,23 +6677,31 @@ function bindMenu() {
 /* ---------------- 主循环 ---------------- */
 let lastFrame = performance.now();
 let uiAcc = 0;
-/* 线性滑杆：转向松手回中；汽车油门松手回零，飞机油门保持 */
+/* 线性滑杆：兼容整屏 CSS 旋转（body.spin）。汽车转向松手回中；飞机油门位置保持不归零 */
 function bindDriveSliders() {
   const st = $('steerTrack'), sk = $('steerKnob'), tt = $('thrTrack'), tk = $('thrKnob'), tv = $('thrVal');
   if (!st || !tt) return;
   const isPlane = () => !!(PLAYER.driving && PLAYER.driving.cfg && PLAYER.driving.cfg.fly);
+  const localTrackPoint = (el, clientX, clientY) => {
+    const r = el.getBoundingClientRect();
+    const a = appLocal(r.left, r.top), b = appLocal(r.right, r.bottom);
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
+    const y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+    const p = appLocal(clientX, clientY);
+    return { u: (p[0] - x0) / Math.max(1, x1 - x0), vUp: 1 - (p[1] - y0) / Math.max(1, y1 - y0) };
+  };
   let sOn = false, tOn = false;
-  const sVal = (clientX) => {
-    const r = st.getBoundingClientRect();
-    DRIVE.steer = clamp(((clientX - r.left) / r.width) * 2 - 1, -1, 1);
+  const sVal = (cx, cy) => {
+    const q = localTrackPoint(st, cx, cy);
+    DRIVE.steer = clamp(q.u * 2 - 1, -1, 1);
     DRIVE.active = true;
     sk.style.left = ((DRIVE.steer + 1) / 2 * 100) + '%';
   };
-  const tVal = (clientY) => {
-    const r = tt.getBoundingClientRect();
-    const up = clamp((r.bottom - clientY) / r.height, 0, 1);
+  const tVal = (cx, cy) => {
+    const q = localTrackPoint(tt, cx, cy);
+    const up = clamp(q.vUp, 0, 1);
     if (isPlane()) {
-      DRIVE.thr = up;
+      DRIVE.thr = up; // 油门设定值保持，不自动归零
       tk.style.bottom = (up * 100) + '%';
       tv.textContent = Math.round(up * 100) + '%';
     } else {
@@ -6313,21 +6709,26 @@ function bindDriveSliders() {
       tk.style.bottom = (up * 100) + '%';
       tv.textContent = Math.round((up * 2 - 1) * 100) + '%';
     }
-    DRIVE.active = true;
   };
-  st.addEventListener('pointerdown', (e) => { e.preventDefault(); sOn = true; try { st.setPointerCapture(e.pointerId); } catch (err) {} sVal(e.clientX); });
-  st.addEventListener('pointermove', (e) => { if (sOn) { e.preventDefault(); sVal(e.clientX); } });
-  const sEnd = () => { if (!sOn) return; sOn = false; DRIVE.steer = 0; DRIVE.active = false; sk.style.left = '50%'; };
+  st.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); sOn = true; try { st.setPointerCapture(e.pointerId); } catch (err) {} sVal(e.clientX, e.clientY); });
+  st.addEventListener('pointermove', (e) => { if (sOn) { e.preventDefault(); sVal(e.clientX, e.clientY); } });
+  const sEnd = () => { if (!sOn) return; sOn = false; DRIVE.steer = 0; sk.style.left = '50%'; };
   st.addEventListener('pointerup', sEnd); st.addEventListener('pointercancel', sEnd);
-  tt.addEventListener('pointerdown', (e) => { e.preventDefault(); tOn = true; try { tt.setPointerCapture(e.pointerId); } catch (err) {} tVal(e.clientY); });
-  tt.addEventListener('pointermove', (e) => { if (tOn) { e.preventDefault(); tVal(e.clientY); } });
+  tt.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); tOn = true; DRIVE.tOn = true; try { tt.setPointerCapture(e.pointerId); } catch (err) {} tVal(e.clientX, e.clientY); });
+  tt.addEventListener('pointermove', (e) => { if (tOn) { e.preventDefault(); tVal(e.clientX, e.clientY); } });
   const tEnd = () => {
     if (!tOn) return;
-    tOn = false;
-    if (isPlane()) { DRIVE.active = false; }
-    else { DRIVE.thr = 0; DRIVE.active = false; tk.style.bottom = '50%'; tv.textContent = '0%'; }
+    tOn = false; DRIVE.tOn = false;
+    if (!isPlane()) { DRIVE.thr = 0; tk.style.bottom = '50%'; tv.textContent = '0%'; }
+    // 飞机松手保持当前油门位置（不归零、不失效）
   };
   tt.addEventListener('pointerup', tEnd); tt.addEventListener('pointercancel', tEnd);
+  tt.addEventListener('wheel', (e) => {
+    if (!isPlane()) return;
+    e.preventDefault();
+    DRIVE.thr = clamp(DRIVE.thr - e.deltaY * 0.0012, 0, 1);
+    tk.style.bottom = (DRIVE.thr * 100) + '%'; tv.textContent = Math.round(DRIVE.thr * 100) + '%';
+  }, { passive: false });
 }
 
 function tick() {
@@ -6344,10 +6745,10 @@ function tick() {
       input.holdT = (input.holdT || 0) + dt;
       if (input.holdT > 0.32 && !PLAYER.driving) input.fire = true;
     }
+    updateElevators(dt);
     updatePlayer(dt);
     updateAIVehicles(dt);
     updateDoors(dt);
-    updateElevators(dt);
     updateWeapon(dt);
     for (const e of ENEMIES) e.update(dt);
     for (const a of ALLIES) a.update(dt);
@@ -6377,13 +6778,20 @@ function tick() {
     }
 
     uiAcc += dt;
-    if (uiAcc > 0.25) {
+    if (uiAcc > 0.15) {
       uiAcc = 0;
       refreshVehicleBtn();
       refreshVehicleHud();
       refreshPlaneHud();
       const lp = document.getElementById('liftPad');
-      if (lp) lp.classList.toggle('on', !PLAYER.driving && !!nearElevator());
+      const nel = !PLAYER.driving ? nearElevator() : null;
+      if (lp) lp.classList.toggle('on', !!nel);
+      if (nel) {
+        const li = document.getElementById('liftInfo');
+        const curF = clamp(Math.round(PLAYER.pos.y / nel.floorH), 0, nel.floors);
+        const running = nel.riding ? ' · 运行中' : '';
+        if (li) li.textContent = liftFloorName(nel, curF) + ' / 顶 ' + liftFloorName(nel, nel.floors) + running;
+      }
     }
   } else if (G.mode === 'menu') {
     updateMenuCamera(dt);
@@ -6427,6 +6835,13 @@ function refreshPlaneHud() {
   if (alt) alt.textContent = Math.max(0, Math.round(v.y));
   if (vs) vs.textContent = (v.vy >= 0 ? '+' : '') + v.vy.toFixed(1);
   if (thr) thr.textContent = Math.round((v.throttle || 0) * 100);
+  const pit = document.getElementById('pgPit');
+  if (pit) { const deg = Math.round((v.pitch || 0) * 180 / Math.PI); pit.textContent = (deg > 0 ? '+' : '') + deg; }
+  if (!DRIVE.tOn) {
+    const tk = $('thrKnob'), tv = $('thrVal');
+    if (tk) tk.style.bottom = ((v.throttle || 0) * 100).toFixed(1) + '%';
+    if (tv) tv.textContent = Math.round((v.throttle || 0) * 100) + '%';
+  }
   if (warn) warn.classList.toggle('on', !v.onGround && v.speed < v.cfg.stall);
   if (btn) {
     const mate = ALLIES.find(a => a.alive && a.riding === v) || (v.aiPilot && v.aiPilot.alive ? v.aiPilot : null);
