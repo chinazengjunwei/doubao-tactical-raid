@@ -121,7 +121,7 @@ button{font-family:var(--sans);color:var(--ink);background:none;border:none;curs
 #joyBase{position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;left:calc(var(--u)*14);bottom:calc(var(--u)*14);border-radius:50%;
   border:1px solid rgba(239,231,214,.22);background:radial-gradient(circle,rgba(239,231,214,.10),rgba(239,231,214,.02) 70%);
   opacity:.55;transition:opacity .2s,transform .12s;pointer-events:none}
-#joyBase.act{opacity:.95}
+#joyBase.act{opacity:.95;transition:opacity .2s}
 #joyBase::before,#joyBase::after{content:"";position:absolute;background:rgba(239,231,214,.16)}
 #joyBase::before{left:50%;top:14%;bottom:14%;width:1px}
 #joyBase::after{top:50%;left:14%;right:14%;height:1px}
@@ -142,6 +142,13 @@ button{font-family:var(--sans);color:var(--ink);background:none;border:none;curs
 #btnAds.on{border-color:var(--amber);color:var(--amber);background:rgba(232,166,60,.2)}
 #btnCrouch{right:calc(var(--u)*3.4);bottom:calc(var(--u)*22.6);width:calc(var(--u)*12.4);height:calc(var(--u)*12.4);max-width:64px;max-height:64px;min-width:44px;min-height:44px;border-radius:4px}
 #btnCrouch.on{border-color:var(--amber);color:var(--amber);background:rgba(232,166,60,.2)}
+#btnProne{right:calc(var(--u)*3.4);bottom:calc(var(--u)*34.6);width:calc(var(--u)*12.4);height:calc(var(--u)*12.4);max-width:64px;max-height:64px;min-width:44px;min-height:44px;border-radius:4px}
+#btnProne.on{border-color:var(--amber);color:var(--amber);background:rgba(232,166,60,.2)}
+body.drive #btnProne{display:none}
+#keyHud{position:absolute;left:50%;bottom:calc(var(--u)*5.2);transform:translateX(-50%);display:none;gap:5px;flex-wrap:wrap;justify-content:center;max-width:60%;font-size:10px;color:rgba(239,231,214,.7);pointer-events:none;z-index:30;text-align:center}
+#keyHud.on{display:flex}
+body.kbhint #hintBar{display:none}
+#keyHud b{display:inline-block;padding:1px 5px;margin-right:3px;border:1px solid rgba(239,231,214,.34);border-radius:3px;font-weight:500;background:rgba(0,0,0,.3);color:rgba(239,231,214,.9)}
 #btnFire.drive-off,#btnReload.drive-off,#btnCrouch.drive-off,#btnAds.drive-off{opacity:.18;pointer-events:none;filter:grayscale(1)}
 #btnReload{right:calc(var(--u)*22.4);bottom:calc(var(--u)*20.6);width:calc(var(--u)*13);height:calc(var(--u)*8.6);max-width:66px;max-height:46px;min-width:46px;min-height:32px;border-radius:3px;font-size:11px}
 #btnEnter{right:calc(var(--u)*3.4);bottom:calc(var(--u)*47.2);width:calc(var(--u)*13);height:calc(var(--u)*8.6);max-width:66px;max-height:46px;min-width:46px;min-height:32px;border-radius:3px;font-size:11px;display:none;border-color:var(--amber);color:var(--amber)}
@@ -168,11 +175,11 @@ body.drive #viewBtn{display:flex}
 #vehFill{height:100%;width:100%;background:linear-gradient(90deg,#8A8F5E,#C9C08C)}
 
 /* 控件层叠在瞄准镜遮罩之上 */
-#joyBase,#btnFire,#btnAds,#btnCrouch,#btnReload,#btnEnter,
+#joyBase,#btnFire,#btnAds,#btnCrouch,#btnProne,#btnReload,#btnEnter,#keyHud,
 #ammoWrap,#healthWrap,#missionPanel,#veh,#compass,#toast,#killfeed{position:absolute;z-index:30}
 
 /* ===================== 瞄准镜 ===================== */
-#scope{position:absolute;inset:0;display:none;pointer-events:none;z-index:8}
+#scope{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;z-index:8;transition:opacity .18s ease,visibility .18s ease}
 /* ===================== 驾驶方向键 ===================== */
 #vehPad{position:absolute;left:calc(var(--u)*7);bottom:calc(var(--u)*9);width:calc(var(--u)*29);height:calc(var(--u)*20);display:none;z-index:30}
 #vehPad.on{display:block}
@@ -200,6 +207,9 @@ body.drive #viewBtn{display:flex}
 body.drive #hintBar{opacity:0}
 body.drive #btnJump,body.drive #btnBag,body.drive #btnCrouch{display:none}
 body.ai-pilot #joyBase{display:none!important}
+body.drive-car #joyBase{border-radius:14px;width:138px;height:138px;margin:-69px 0 0 -69px}
+body.drive-car #joyKnob{border-radius:10px}
+body.drive:not(.drive-plane) #drivePad{display:none!important}
 body.drive #btnReload{right:calc(var(--u)*24);bottom:calc(var(--u)*3.2);width:calc(var(--u)*13);height:calc(var(--u)*8.6)}
 #thrTag,#steerTag{position:absolute;font-size:10px;letter-spacing:.12em;color:rgba(239,231,214,.65)}
 #thrTag{left:calc(var(--u)*1);bottom:calc(var(--u)*23.2)}
@@ -316,7 +326,7 @@ body.drive #healthWrap{bottom:calc(var(--u)*30);left:calc(var(--u)*3)}
 .scopeP.on{border-color:var(--amber);color:var(--amber);background:rgba(232,166,60,.16)}
 .scopeP.lock{opacity:.42;border-style:dashed}
 
-#scope.on{display:block}
+#scope.on{opacity:1;visibility:visible}
 #scopeMask{position:absolute;inset:0;background:#000;
   -webkit-mask-image:radial-gradient(circle at 50% 50%, transparent 0 var(--sr), #000 calc(var(--sr) + 1px));
   mask-image:radial-gradient(circle at 50% 50%, transparent 0 var(--sr), #000 calc(var(--sr) + 1px))}
@@ -330,6 +340,7 @@ body.drive #healthWrap{bottom:calc(var(--u)*30);left:calc(var(--u)*3)}
   background:radial-gradient(circle,rgba(180,200,160,.05),transparent 70%);box-shadow:inset 0 0 0 1px rgba(232,166,60,.18)}
 #scopeGlow{position:absolute;left:50%;top:50%;width:calc(var(--sr)*2.6);height:calc(var(--sr)*2.6);transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(232,166,60,.12),transparent 62%);mix-blend-mode:screen}
+#scopeMask,#scopeRing,#scopeRet,#scopeTint,#scopeGlow{transition:opacity .18s ease,transform .18s ease}
 
 /* ===================== 菜单 ===================== */
 #menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0;overflow:auto;
@@ -439,7 +450,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   </div>
 
   <div id="toast"></div>
-  <div id="hintBar">左摇杆/方向键移动 · 滑动拖拽转身 · 电梯口出现 ↑↓ 键 · 门靠近自动开</div>
+  <div id="hintBar">左摇杆移动 · 滑动转身 · 单击射击（拖动不开火） · 空格跳/翻窗 · 电脑：A 开镜 B 背包 C 载具 D 换弹 E 蹲 F 趴</div>
 
   <div id="healthWrap">
     <div class="hwRow"><span id="hpNum">100</span><span class="hwLabel">生命值</span></div>
@@ -464,11 +475,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   <button id="btnFire" class="btn">发射</button>
   <button id="btnAds" class="btn">瞄准</button>
   <button id="btnCrouch" class="btn">蹲下</button>
+  <button id="btnProne" class="btn">趴下</button>
   <button id="btnReload" class="btn">换弹</button>
   <button id="btnJump" class="btn">跳跃</button>
   <button id="btnEnter" class="btn">上车</button>
   <button id="viewBtn" class="btn">机内视角</button>
   <button id="btnBag" class="btn">背包</button>
+
+  <div id="keyHud">
+    <span><b>A</b>开镜</span><span><b>B</b>背包</span><span><b>C</b>上/下载具</span><span><b>D</b>换弹</span>
+    <span><b>E</b>蹲下</span><span><b>F</b>趴下</span><span><b>空格</b>跳/翻窗/攀爬</span><span><b>W/S</b>前后</span><span><b>←→</b>平移</span><span><b>左键单击</b>射击</span>
+  </div>
 
   <div id="vehPad">
     <div class="vb" id="vehF">前进</div>
@@ -535,7 +552,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <div id="menu">
   <div id="menuInner">
     <div class="mLeft">
-      <div class="eyebrow">战术撤离 · 触屏射击</div>
+      <div class="eyebrow">战术撤离 · 触屏射击 · <span style="color:#E8A63C">v2.1</span></div>
       <h1>豆包<br><em>战术突袭</em></h1>
       <p class="sub">清剿火力点、夺取情报，最后登上登陆舰或运输机撤离。弹药、掩体、载具都由你决定怎么用。</p>
       <div id="brief"></div>
@@ -598,6 +615,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <div><b>蹲下</b>降低身形更稳</div>
         <div><b>换弹</b>重新压弹匣</div>
         <div><b>上车</b>获得装甲与速度</div>
+        <div><b>电脑</b>W/S 前后 · ←→ 平移 · 左键单击射击（拖动只转身）</div>
+        <div><b>电脑按键</b>A 开镜 · B 背包 · C 上/下载具 · D 换弹 · E 蹲下 · F 趴下</div>
+        <div><b>空格</b>跳跃 · 贴窗按空格翻窗进屋 · 对着雨棚/矮墙/爬梯按空格直接攀爬</div>
+        <div><b>趴下</b>视野压到最低，适合雨棚、掩体后伏击</div>
       </div>
       <div id="rotate">竖屏可玩，横屏视野更好</div>
     </div>
@@ -668,7 +689,7 @@ const G = {
   order: 'rally',         // 队伍指令：push/hold/rally
   chatT: 0
 };
-const ALLY_NAMES = ['A', 'B', 'C', 'D', 'E'];
+const ALLY_NAMES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 const ELEVATORS = [];   // 电梯（game2 注册，game4 使用）
 const DOORS = [];       // 可开合的门
 const WINDOWS = [];     // 可翻越的窗（game2 注册，game4 使用）
@@ -2462,26 +2483,6 @@ function buildRamp(xa, xb, z, w, ya, yb) {
   PLATFORMS.push({ minx: xa, maxx: xb, minz: z - w / 2, maxz: z + w / 2, ramp: true, axis: 'x', y1: ya, y2: yb });
 }
 
-function buildBridge(b) {
-  if (!b) return;
-  const x0 = b.x0, x1 = b.x1, z = b.z, w = b.w, deckY = b.deckY;
-  const len = x1 - x0, cx = (x0 + x1) / 2;
-  box(len, 0.4, w, MAT.concreteDark, cx, deckY - 0.2, z, { cast: true, recv: true });
-  box(len - 0.6, 0.07, w - 0.9, MAT.asphalt, cx, deckY + 0.045, z, { cast: false });
-  for (const sz of [-1, 1]) {
-    box(len, 0.09, 0.14, MAT.steelDark, cx, deckY + 0.98, z + sz * (w / 2 - 0.25), { cast: false });
-    for (let t = 1; t < len; t += 3.4) {
-      box(0.1, 0.98, 0.1, MAT.steelDark, x0 + t, deckY + 0.49, z + sz * (w / 2 - 0.25), { cast: false });
-    }
-  }
-  for (let t = 6; t < len - 3; t += 14) {
-    cyl(0.5, 0.56, 3.6, MAT.concreteDark, x0 + t, deckY - 1.9, z, { seg: 8 });
-  }
-  PLATFORMS.push({ minx: x0, maxx: x1, minz: z - w / 2, maxz: z + w / 2, y: deckY + 0.08 });
-  buildRamp(x0 - 5.4, x0, z, w, 0.06, deckY + 0.08);
-  buildRamp(x1, x1 + 5.4, z, w, deckY + 0.08, 0.06);
-}
-
 function buildCompound(m) {
   TERRAIN.mounds = (m.mounds || []).slice();
   TERRAIN.pond = m.pond || null;
@@ -2507,7 +2508,7 @@ function buildCompound(m) {
       box(rand(1.2, 2.6), rand(0.4, 0.9), rand(1.0, 2.2), MAT.concreteDark, bx, terrainH(bx, bz) + 0.2, bz, { ry: rand(0, 3), cast: true, col: false });
     }
   }
-  buildBridge(m.bridge);
+  for (const br of (m.bridges || [])) buildBridge(br.x, br.z, br.w, br.d, br.y);
 
   // 主干道（南北 / 东西）
   const road1 = ground(groundMat(MAT.asphalt, 4, 26), 18, 380, 0, 0, 0.03); road1.receiveShadow = false;
@@ -3021,7 +3022,7 @@ const PLAYER = {
   pos: new THREE.Vector3(0, 0, 0),
   yaw: Math.PI, pitch: 0,
   hp: 100, maxHp: 100,
-  crouch: false, ads: false, adsAmt: 0,
+  crouch: false, prone: false, ads: false, adsAmt: 0,
   eyeH: 1.62, eyeTarget: 1.62,
   driving: null,
   recoil: 0, recoilYaw: 0, shake: 0,
@@ -3061,7 +3062,7 @@ const BAG = { medkit: 3 };
 
 const input = {
   mx: 0, my: 0, keys: {}, fire: false,
-  joyId: null, joyOX: 0, joyOY: 0, joyX: 0, joyY: 0,
+  joyId: null, joyOX: 0, joyOY: 0, joyX: 0, joyY: 0, shot: 0,
   lookId: null, lookX: 0, lookY: 0, lookDX: 0, lookDY: 0
 };
 
@@ -3542,22 +3543,64 @@ function updateElevators(dt) {
   }
 }
 function windowClimb() {
-  if (!PLAYER.grounded || PLAYER.driving) return false;
+  if (PLAYER.driving) return false;
+  // 找最近的、与当前楼层接近的窗
+  let best = null, bestD = 99;
   for (const w of WINDOWS) {
-    if (w.y > 0.4) continue;
+    if (w.y > PLAYER.pos.y + 0.5 || w.y < PLAYER.pos.y - 3.2) continue;
     const dx = PLAYER.pos.x - w.x, dz = PLAYER.pos.z - w.z;
-    if (Math.abs(dx) > 1.9 || Math.abs(dz) > 1.9) continue;
-    const nx = w.axis === 'x' ? 0 : (dx > 0 ? 1 : -1);
-    const nz = w.axis === 'x' ? (dz > 0 ? 1 : -1) : 0;
-    const tx = w.x + nx * 1.5, tz = w.z + nz * 1.5;
-    if (blockedPoint(tx, tz, 0.6)) continue;
-    PLAYER.pos.set(tx, 0, tz);
-    PLAYER.vy = 0; PLAYER.grounded = true;
+    if (Math.abs(dx) > 2.5 || Math.abs(dz) > 2.5) continue;
+    const d = Math.hypot(dx, dz);
+    if (d < bestD) { bestD = d; best = w; }
+  }
+  if (!best) return false;
+  const w = best;
+  const dx = PLAYER.pos.x - w.x, dz = PLAYER.pos.z - w.z;
+  const nx = w.axis === 'x' ? 0 : (dx > 0 ? 1 : -1);
+  const nz = w.axis === 'x' ? (dz > 0 ? 1 : -1) : 0;
+  for (const off of [1.5, 1.2, 1.9]) {
+    const tx = w.x + nx * off, tz = w.z + nz * off;
+    if (blockedPoint(tx, tz, w.y + 0.55) || blockedPoint(tx, tz, w.y + 1.15)) continue;
+    // 先把身体抬到窗台以上穿过窗洞，再由重力落到窗内地面
+    PLAYER.pos.set(tx, w.y + 1.15, tz);
+    PLAYER.vy = 0; PLAYER.grounded = false; PLAYER.prone = false;
     toast('翻窗而入');
     Sfx.step();
     return true;
   }
   return false;
+}
+
+/* 攀爬：面前有可站立的平台（雨棚、检修梯、集装箱顶、矮墙）时按跳跃直接登上去 */
+function mantleClimb() {
+  if (PLAYER.driving) return false;
+  const feet = PLAYER.pos.y;
+  const fx = -Math.sin(PLAYER.yaw), fz = -Math.cos(PLAYER.yaw);
+  let best = null, bestScore = -1e9;
+  for (const p of PLATFORMS) {
+    if (p.ramp) continue;
+    const y = p.y;
+    if (!(y > feet + 0.34 && y <= feet + 2.65)) continue;
+    // 已经站在平台覆盖范围内（例如在楼层里）不能凭空穿层
+    if (PLAYER.pos.x > p.minx + 0.06 && PLAYER.pos.x < p.maxx - 0.06 &&
+        PLAYER.pos.z > p.minz + 0.06 && PLAYER.pos.z < p.maxz - 0.06) continue;
+    const cx = Math.max(p.minx + 0.12, Math.min(p.maxx - 0.12, PLAYER.pos.x));
+    const cz = Math.max(p.minz + 0.12, Math.min(p.maxz - 0.12, PLAYER.pos.z));
+    const dx = cx - PLAYER.pos.x, dz = cz - PLAYER.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d > 1.9) continue;
+    if (d > 0.35 && (dx * fx + dz * fz) / d < 0.1) continue;
+    if (blockedPoint(cx, cz, y + 0.5) || blockedPoint(cx, cz, y + 1.2)) continue;
+    const score = 8 - d - (y - feet) * 0.5;
+    if (score > bestScore) { bestScore = score; best = { x: cx, z: cz, y: y }; }
+  }
+  if (!best) return false;
+  PLAYER.pos.set(best.x, best.y + 0.02, best.z);
+  PLAYER.vy = 0; PLAYER.grounded = true; PLAYER.prone = false;
+  resolveCircle(PLAYER.pos, 0.34);
+  toast('攀爬上去');
+  Sfx.step();
+  return true;
 }
 
 /* 轻量吸附：准星 1.1° 锥内找敌人 */
@@ -3751,7 +3794,12 @@ function updateWeapon(dt) {
   }
   if (WPN.noGunWarnT > 0) WPN.noGunWarnT -= dt;
   const auto = WPN.cfg.auto;
-  if (input.fire) {
+  // 桌面单击：只打一发（拖动视角不会触发）
+  if (input.shot > 0) {
+    input.shot = 0;
+    tryFire();
+    WPN.trig = true;
+  } else if (input.fire) {
     if (auto || !WPN.trig) tryFire();
     WPN.trig = true;
   } else WPN.trig = false;
@@ -3805,8 +3853,8 @@ function updatePlayer(dt) {
   let kx = 0, ky = 0;
   if (input.keys['w'] || input.keys['arrowup'] || input.keys['pageup']) ky += 1;
   if (input.keys['s'] || input.keys['arrowdown'] || input.keys['pagedown']) ky -= 1;
-  if (input.keys['a'] || input.keys['arrowleft']) kx -= 1;
-  if (input.keys['d'] || input.keys['arrowright']) kx += 1;
+  if (input.keys['q'] || input.keys['arrowleft']) kx -= 1;
+  if (input.keys['e'] || input.keys['arrowright']) kx += 1;
   let mx = input.mx, my = input.my;
   if (kx || ky) { mx = kx; my = ky; }
   if (PLAYER.driving) { mx = 0; my = 0; }
@@ -3814,11 +3862,14 @@ function updatePlayer(dt) {
   // 跳跃
   if (input.jump && !PLAYER.driving) {
     input.jump = false;
+    PLAYER.prone = false;
+    if (typeof refreshProneBtn === 'function') refreshProneBtn();
     if (windowClimb()) { /* 翻窗优先 */ }
+    else if (mantleClimb()) { /* 攀爬雨棚 / 矮墙 / 平台 */ }
     else {
     const grounded = PLAYER.vy <= 0.01 && PLAYER.grounded !== false;
     if (grounded && PLAYER.jumpCd <= 0) {
-      PLAYER.vy = 6.6; PLAYER.grounded = false; PLAYER.jumpCd = 0.55;
+      PLAYER.vy = PLAYER.crouch ? 5.0 : 6.6; PLAYER.grounded = false; PLAYER.jumpCd = 0.55;
       Sfx.step();
     }
     }
@@ -3831,8 +3882,8 @@ function updatePlayer(dt) {
   if (PLAYER.driving) {
     updateVehicle(dt, input.mx, input.my, kx, ky);
   } else {
-    const baseSpeed = PLAYER.crouch ? 1.95 : (PLAYER.ads ? 2.15 : 4.35);
-    let speed = mag > 0.88 ? (PLAYER.crouch ? 2.5 : (PLAYER.ads ? 2.6 : 6.05)) : baseSpeed;
+    const baseSpeed = PLAYER.prone ? 0.95 : (PLAYER.crouch ? 1.95 : (PLAYER.ads ? 2.15 : 4.35));
+    let speed = mag > 0.88 ? (PLAYER.prone ? 1.15 : (PLAYER.crouch ? 2.5 : (PLAYER.ads ? 2.6 : 6.05))) : baseSpeed;
     const wf = waterFactorAt(PLAYER.pos.x, PLAYER.pos.z);
     if (wf < 1) speed *= wf;
     if (mag > 0.06) {
@@ -3872,12 +3923,12 @@ function updatePlayer(dt) {
   }
 
   // 眼睛高度（蹲下）
-  PLAYER.eyeTarget = PLAYER.crouch && !PLAYER.driving ? 1.03 : (PLAYER.driving ? (PLAYER.driving.cfg ? PLAYER.driving.cfg.seatY : 1.9) : 1.62);
+  PLAYER.eyeTarget = PLAYER.prone && !PLAYER.driving ? 0.52 : (PLAYER.crouch && !PLAYER.driving ? 1.03 : (PLAYER.driving ? (PLAYER.driving.cfg ? PLAYER.driving.cfg.seatY : 1.9) : 1.62));
   PLAYER.eyeH = lerp(PLAYER.eyeH, PLAYER.eyeTarget, Math.min(1, dt * 9));
 
   // 瞄准镜
   const adsTarget = (PLAYER.ads && !PLAYER.driving) ? 1 : 0;
-  PLAYER.adsAmt = lerp(PLAYER.adsAmt, adsTarget, Math.min(1, dt * 9));
+  PLAYER.adsAmt = lerp(PLAYER.adsAmt, adsTarget, Math.min(1, dt * 6.2));
 
   // 相机
   const bob = PLAYER.driving ? 0 : Math.sin(PLAYER.bobT * 1.6) * 0.022 * PLAYER.moveAmt * (PLAYER.crouch ? 0.5 : 1);
@@ -3939,12 +3990,10 @@ function updatePlayer(dt) {
   const adsFov = adsFovNow();
   const speedFov = PLAYER.driving ? Math.min(9, Math.abs(PLAYER.driving.speed || 0) / ((PLAYER.driving.cfg || VEH_TYPES.suv).maxF) * 9) : 0;
   const fovTarget = PLAYER.driving ? 96 + speedFov * 1.35 : lerp(60, adsFov, PLAYER.adsAmt);
-  if (Math.abs(camera.fov - fovTarget) > 0.05) {
-    camera.fov = fovTarget;
-    camera.updateProjectionMatrix();
-    viewCamera.fov = lerp(58, adsFov + 4, PLAYER.adsAmt);
-    viewCamera.updateProjectionMatrix();
-  }
+  camera.fov = fovTarget;
+  camera.updateProjectionMatrix();
+  viewCamera.fov = lerp(58, adsFov + 4, PLAYER.adsAmt);
+  viewCamera.updateProjectionMatrix();
 
   // 视图模型
   const hipX = 0.33, hipY = -0.315, hipZ = -0.70;
@@ -3986,14 +4035,13 @@ function updatePlayer(dt) {
   }
 
   // 瞄准镜 DOM
-  const scopeOn = PLAYER.adsAmt > 0.45;
+  const scopeOn = PLAYER.adsAmt > 0.25;
   if (scopeOn !== scopeEl.classList.contains('on')) {
     scopeEl.classList.toggle('on', scopeOn);
     hudEl.classList.toggle('ads', scopeOn);
     crosshairEl.classList.toggle('ads', scopeOn);
   }
-  if (scopeOn) scopeMask.style.opacity = String(clamp((PLAYER.adsAmt - 0.45) / 0.5, 0, 1));
-  else scopeMask.style.opacity = '0';
+  scopeMask.style.opacity = String(PLAYER.adsAmt);
 
   // 生命恢复
   if (PLAYER.alive && G.t - PLAYER.lastHurt > 8 && PLAYER.hp < PLAYER.maxHp) {
@@ -4089,6 +4137,8 @@ function toggleVehicle() {
   const v = findNearVehicle();
   if (!v) return;
   PLAYER.driving = v;
+  PLAYER.prone = false;
+  if (typeof refreshProneBtn === 'function') refreshProneBtn();
   v.occupied = true;
   if (v.mesh) v.mesh.visible = true;
   DRIVE.steer = 0; DRIVE.active = false;
@@ -4169,23 +4219,24 @@ function setDriveUI(on) {
   const dp = document.getElementById('drivePad');
   const plane = !!(on && PLAYER.driving && PLAYER.driving.cfg && PLAYER.driving.cfg.fly);
   const joyLabel = document.getElementById('joyLabel');
-  if (joyLabel) joyLabel.textContent = plane ? '飞行摇杆' : '移动';
+  if (joyLabel) joyLabel.textContent = plane ? '飞行摇杆' : (on ? '驾驶摇杆' : '移动');
   const viewBtn = document.getElementById('viewBtn');
   if (viewBtn) viewBtn.textContent = on && PLAYER.driving && PLAYER.driving.camOut ? '机内视角' : '机外视角';
   if (pad) pad.classList.toggle('on', false);
-  if (dp) dp.classList.toggle('on', !!on);
+  if (dp) dp.classList.toggle('on', plane);
   const st = document.getElementById('steerTrack'), md = document.getElementById('driveMode');
   if (st) st.style.display = plane ? 'none' : 'block';
   const stTag = document.getElementById('steerTag');
   if (stTag) stTag.style.display = plane ? 'none' : 'block';
-  if (md) md.textContent = plane ? '油门保持 · 摇杆拉升/下降' : '松开油门回零 · 转向自动回中';
+  if (md) md.textContent = plane ? '油门保持 · 摇杆拉升/下降' : '前推满油门 · 后拉倒车 · 左右转向';
   document.body.classList.toggle('drive', !!on);
   document.body.classList.toggle('drive-plane', plane);
+  document.body.classList.toggle('drive-car', !!on && !plane);
   document.body.classList.toggle('plane', plane);
   document.body.classList.toggle('ai-pilot', !!(plane && PLAYER.driving && PLAYER.driving.aiPilot));
   if (typeof refreshPlaneHud === 'function') refreshPlaneHud();
   const jb = document.getElementById('joyBase');
-  if (jb) jb.style.display = on && !plane ? 'none' : '';
+  if (jb) jb.style.display = '';
   ['btnCrouch', 'btnAds'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('drive-off', on);
@@ -4280,7 +4331,14 @@ function updatePlane(dt, v, mx, my) {
         rollIn = clamp(d * 1.2, -0.55, 0.55);
       } else rollIn = 0.16;
     } else { v.throttle = 1; pin = 1; rollIn = 0; }
-  } else if (DRIVE.active) v.throttle = clamp(DRIVE.thr, 0, 1);
+  } else if (DRIVE.active) {
+    // 摇杆前推也能加油门（手机只靠摇杆就能起飞），右侧油门滑杆优先
+    const stickThr = pin > 0.06 ? pin : 0;
+    const want = clamp(Math.max(DRIVE.thr, stickThr), 0, 1);
+    if (want >= v.throttle) v.throttle = Math.min(want, v.throttle + dt * 1.4);
+    else if (v.onGround) v.throttle = Math.max(want, v.throttle - dt * 0.5);
+    else v.throttle = Math.max(want, v.throttle - dt * 0.06);   // 空中松手几乎保持，不自动收回 0
+  }
   else if (pin > 0.08) v.throttle = clamp(v.throttle + dt * 0.8, 0, 1);
   else if (pin < -0.08) v.throttle = clamp(v.throttle - dt * 0.8, 0, 1);
 
@@ -4357,8 +4415,7 @@ function updateVehicle(dt, mx, my, kx, ky) {
   const cfg = v.cfg || VEH_TYPES.suv;
   if (cfg.fly) return updatePlane(dt, v, mx, my);
 
-  // 线性滑杆：油门 -1..1（松手回零），转向 -1..1（松手回中）
-  if (DRIVE.active) { mx = DRIVE.steer; my = DRIVE.thr; }
+  // 车辆单杆：左右 = 转向，前推 = 满油门，后拉 = 倒车到底，松手回中
   let steerIn = mx, thr = my;
   if (kx || ky) { steerIn = kx; thr = ky; }
   steerIn = clamp(steerIn, -1, 1);
@@ -4528,6 +4585,11 @@ const MISSION = {
   def: null, list: [], index: 0, hold: 0, countdown: 0,
   marker: null, intelObj: null, extractObj: null, intelPos: null, extract: null, progDelay: 0
 };
+function aliveEnemies() { return ENEMIES.filter(e => e.alive); }
+function lastFiveCall() {
+  return !G.versus && aliveEnemies().length <= 5 &&
+    MISSION.list.some(s => s.type === 'clear' && !s.done);
+}
 
 /* ---------------- UI 引用 ---------------- */
 const hudEl = $('hud');
@@ -4637,13 +4699,13 @@ class Enemy {
         Sfx.enemyShot(bd);
         const to = new THREE.Vector3(tgt.pos.x + rand(-0.5, 0.5), terrainH(tgt.pos.x, tgt.pos.z) + 1.2, tgt.pos.z + rand(-0.5, 0.5));
         spawnTracer(from, to);
-        if (Math.random() < 0.34) tgt.hurt(18, this.pos.x, this.pos.z);
+        if (Math.random() < 0.18) tgt.hurt(18, this.pos.x, this.pos.z);
         return;
       }
     }
     const dist = Math.hypot(PLAYER.pos.x - this.pos.x, PLAYER.pos.z - this.pos.z);
     Sfx.enemyShot(dist);
-    const acc = clamp(0.44 - dist * 0.009, 0.07, 0.36);
+    const acc = clamp(0.30 - dist * 0.007, 0.05, 0.24);
     const chance = acc * (PLAYER.crouch ? 0.7 : 1) * (PLAYER.moveAmt > 0.5 ? 0.8 : 1) * (PLAYER.driving ? 0.55 : 1);
     const hit = Math.random() < chance;
     let to;
@@ -4875,8 +4937,10 @@ class Enemy {
     this.model.parts.body.position.y = 1.2 - (this.crouch ? 0.2 : 0);
     this.model.parts.gun.position.y = (this.crouch ? 0.98 : 1.15);
     this.marker.position.set(this.pos.x, mastY + 2.15, this.pos.z);
-    this.marker.visible = seen || this.alertT > 0;
-    this.marker.material.opacity = this.seenT > G.t - 3 ? 0.95 : 0.4;
+    const lastFive = lastFiveCall();
+    this.marker.visible = seen || this.alertT > 0 || lastFive;
+    this.marker.material.opacity = lastFive ? 0.95 : (this.seenT > G.t - 3 ? 0.95 : 0.4);
+    this.marker.scale.setScalar(lastFive ? 0.56 : 0.38);
   }
 
   die() {
@@ -5000,7 +5064,7 @@ class Ally {
         const to = new THREE.Vector3(e.pos.x + rand(-0.6, 0.6), e.aliveY + 1.15, e.pos.z + rand(-0.6, 0.6));
         spawnTracer(from, to);
         Sfx.enemyShot(6);
-        if (Math.random() < 0.66) {
+        if (Math.random() < 0.34) {
           spawnImpact(to, 'blood');
           damageEnemy(e, 34, to, false);
         }
@@ -5071,7 +5135,7 @@ class Ally {
 
 function spawnAllies(sp, n) {
   ALLIES.length = 0;
-  const count = clamp(n || G.teamSize || 3, 1, 5);
+  const count = G.versus ? 10 : clamp(n || G.teamSize || 3, 1, 5);
   for (let i = 0; i < count; i++) {
     const p = { x: sp.x + (i % 2 ? 1 : -1) * (2.1 + Math.floor(i / 2) * 0.8), z: sp.z - 2.6 - Math.floor(i / 2) * 1.4 };
     const a = new Ally(p, i);
@@ -5080,9 +5144,9 @@ function spawnAllies(sp, n) {
   }
 }
 
-/* 双队对抗：对面一支 5~10 人的小队，从场地另一侧压过来 */
+/* 双队对抗：双方各至少 10 人，从场地另一侧压过来 */
 function spawnVersusSquad(def) {
-  const n = clamp(Math.round((def.enemies.length || 8) * 0.42), 5, 10);
+  const n = Math.max(10, Math.round((def.enemies.length || 8) * 0.42));
   const sp = def.spawn;
   const basePoint = { x: sp.x + rand(-8, 8), z: sp.z + 96 };
   // 清掉零散敌人，只留一支齐整的对抗队伍
@@ -5244,8 +5308,13 @@ function onKill(e) {
     renderMissionList();
     if (st.count >= st.n) MISSION.progDelay = 0.35;
   } else if (st.type === 'clear') {
+    const left = aliveEnemies().length;
     renderMissionList();
-    if (ENEMIES.filter(x => x.alive).length === 0) MISSION.progDelay = 0.45;
+    if (left <= 5 && left > 0 && !G._lastFiveWarn) {
+      G._lastFiveWarn = true;
+      toast('仅剩 ' + left + ' 名敌人，位置已在头顶标出', 2800);
+    }
+    if (left === 0) MISSION.progDelay = 0.45;
   }
 }
 
@@ -5323,10 +5392,18 @@ function refreshVehicleHud() {
 
 function refreshVehicleBtn() {
   if (G.mode !== 'play') { btnEnter.classList.remove('show'); return; }
-  if (PLAYER.driving) { btnEnter.classList.add('show'); btnEnter.textContent = '下车'; return; }
+  if (PLAYER.driving) {
+    const drv = PLAYER.driving;
+    btnEnter.classList.add('show');
+    btnEnter.textContent = (drv.cfg && drv.cfg.fly) ? '下飞机' : '下车';
+    return;
+  }
   if (nearElevator()) { btnEnter.classList.add('show'); btnEnter.textContent = '乘电梯'; }
-  else if (findNearVehicle()) { btnEnter.classList.add('show'); btnEnter.textContent = '上车'; }
-  else btnEnter.classList.remove('show');
+  else {
+    const v = findNearVehicle();
+    if (v) { btnEnter.classList.add('show'); btnEnter.textContent = (v.cfg && v.cfg.fly) ? '上飞机' : '上车'; }
+    else btnEnter.classList.remove('show');
+  }
 }
 
 function showInteract(on, text, pct) {
@@ -5625,7 +5702,7 @@ function applyQuality() {
 
 function startGame() {
   Sfx.init(); Sfx.resume();
-  G.kills = 0; G.shots = 0; G.hits = 0; G.endAt = 0; G._talkT = 0;
+  G.kills = 0; G.shots = 0; G.hits = 0; G.endAt = 0; G._talkT = 0; G._lastFiveWarn = false;
   G.mode = 'play';
   PLAYER.hp = PLAYER.maxHp; PLAYER.alive = true;
   PLAYER.crouch = false; PLAYER.ads = false; PLAYER.adsAmt = 0;
@@ -5740,6 +5817,34 @@ function updateMenuCamera(dt) {
   camera.lookAt(c.l[0] + Math.sin(t * 0.05) * 1.2, c.l[1], c.l[2]);
 }
 
+/* 屏幕坐标 → 游戏画面局部坐标（兼容整屏 CSS 旋转） */
+function appLocal(cx, cy) {
+  const app = document.getElementById('app');
+  if (!app) return [cx, cy];
+  const r = app.getBoundingClientRect();
+  if (document.body.classList.contains('spin')) return [cy - r.top, r.right - cx];
+  return [cx - r.left, cy - r.top];
+}
+/* 摇杆跟手：把摇杆环挪到手指按下的位置 */
+function joyFollow(cx, cy) {
+  const jb = document.getElementById('joyBase');
+  if (!jb) return;
+  jb.style.transform = '';
+  const br = jb.getBoundingClientRect();
+  const p = appLocal(cx, cy), q = appLocal(br.left + br.width / 2, br.top + br.height / 2);
+  let dx = p[0] - q[0], dy = p[1] - q[1];
+  const lim = 92;
+  dx = Math.max(-lim, Math.min(lim, dx));
+  dy = Math.max(-lim, Math.min(lim, dy));
+  jb.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+}
+
+/* 画面被整体旋转（body.spin）时，把指针位移换算回画面坐标 */
+function lookDelta(dx, dy) {
+  if (document.body.classList.contains('spin')) return [dy, -dx];
+  return [dx, dy];
+}
+
 /* ---------------- 输入绑定 ---------------- */
 function bindInput() {
   const isTouch = (e) => e.pointerType && e.pointerType !== 'mouse';
@@ -5788,10 +5893,15 @@ function bindInput() {
     if (G.mode !== 'play') return;
     if (!isTouch(e)) return;
     e.preventDefault();
-    // 固定摇杆：地面步行控制移动；飞机上控制拉升/下降和压坡转向；其它位置拖拽视角
+    // 摇杆：步行移动；飞机拉升/下降与压坡；车辆单杆驾驶。左下角整块区域都算摇杆，按到哪摇杆就在哪
     const jr = joyBase.getBoundingClientRect();
-    const planeStick = !!(PLAYER.driving && PLAYER.driving.cfg && PLAYER.driving.cfg.fly);
-    const inJoy = (!PLAYER.driving || planeStick) && e.clientX >= jr.left && e.clientX <= jr.right && e.clientY >= jr.top && e.clientY <= jr.bottom;
+    let inJoy = e.clientX >= jr.left - 24 && e.clientX <= jr.right + 24 && e.clientY >= jr.top - 24 && e.clientY <= jr.bottom + 24;
+    if (!inJoy) {
+      const W = viewW(), H = viewH();
+      const lx = document.body.classList.contains('spin') ? (H - e.clientY) : e.clientX;
+      const ly = document.body.classList.contains('spin') ? e.clientX : e.clientY;
+      inJoy = lx < W * 0.46 && ly > H * 0.40;
+    }
     if (inJoy && input.joyId === null) {
       input.joyId = e.pointerId;
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -5799,6 +5909,8 @@ function bindInput() {
       input.mx = 0; input.my = 0; input.joyX = 0; input.joyY = 0;
       joyBase.classList.add('act');
       joyKnob.style.transform = 'translate(0px,0px)';
+      // 让摇杆环跟到手指上，避免固定位置偏出拇指范围
+      if (typeof joyFollow === 'function') joyFollow(e.clientX, e.clientY);
     } else if (input.lookId === null) {
       input.lookId = e.pointerId;
       input.lookX = e.clientX; input.lookY = e.clientY;
@@ -5811,7 +5923,8 @@ function bindInput() {
     if (G.mode !== 'play') return;
     if (!isTouch(e)) return;
     if (e.pointerId === input.joyId) {
-      const dx = e.clientX - input.joyOX, dy = e.clientY - input.joyOY;
+      const jd = lookDelta(e.clientX - input.joyOX, e.clientY - input.joyOY);
+      const dx = jd[0], dy = jd[1];
       const R = Math.max(30, joyBase.offsetWidth * 0.34);
       const len = Math.hypot(dx, dy);
       const k = len > R ? R / len : 1;
@@ -5819,8 +5932,8 @@ function bindInput() {
       input.mx = clamp(dx / R, -1, 1);
       input.my = clamp(-dy / R, -1, 1);
     } else if (e.pointerId === input.lookId) {
-      const dx = e.clientX - input.lookX, dy = e.clientY - input.lookY;
-      input.lookDX += dx; input.lookDY += dy;
+      const ld = lookDelta(e.clientX - input.lookX, e.clientY - input.lookY);
+      input.lookDX += ld[0]; input.lookDY += ld[1];
       input.lookX = e.clientX; input.lookY = e.clientY;
     }
   }, { passive: false });
@@ -5846,9 +5959,10 @@ function bindInput() {
   /* 鼠标 / 键盘（桌面调试用） */
   const KEYALIAS = { 'arrowup':'arrowup','arrowdown':'arrowdown','arrowleft':'arrowleft','arrowright':'arrowright',
     'pageup':'pageup','pagedown':'pagedown',' ':'space','spacebar':'space','enter':'enter',
-    'w':'w','s':'s','a':'a','d':'d','c':'c','r':'r','f':'f','p':'p','b':'b' };
+    'w':'w','s':'s','a':'a','d':'d','e':'e','c':'c','r':'r','f':'f','p':'p','b':'b','x':'x' };
   const CODE2KEY = { ArrowUp:'arrowup', ArrowDown:'arrowdown', ArrowLeft:'arrowleft', ArrowRight:'arrowright',
-    PageUp:'pageup', PageDown:'pagedown', KeyW:'w', KeyS:'s', KeyA:'a', KeyD:'d', KeyC:'c', KeyR:'r', KeyF:'f', KeyB:'b', KeyP:'p', Space:'space', Enter:'enter' };
+    PageUp:'pageup', PageDown:'pagedown', KeyW:'w', KeyS:'s', KeyA:'a', KeyD:'d', KeyE:'e',
+    KeyC:'c', KeyR:'r', KeyF:'f', KeyB:'b', KeyP:'p', KeyX:'x', Space:'space', Enter:'enter' };
   const keyNameOf = (e) => {
     const k = (e.key || '').toLowerCase();
     if (KEYALIAS[k]) return KEYALIAS[k];
@@ -5863,39 +5977,54 @@ function bindInput() {
     if (!kbSeen) {
       kbSeen = true;
       const bar = document.getElementById('hintBar');
-      if (bar) bar.textContent = '键盘：↑↓ 前后 · ←→ 平移 · 鼠标拖拽转身';
-      if (G.mode === 'play') toast('键盘已接入 · ↑↓ 前后，←→ 平移');
+      if (bar) bar.textContent = 'W/S 前后 · ←→ 平移 · 左键单击射击 · 拖动转身 · 空格跳跃/翻窗 · A 开镜 · B 背包 · C 载具 · D 换弹 · E 蹲下 · F 趴下';
+      if (G.mode === 'play') toast('键位：A 开镜 · B 背包 · C 载具 · D 换弹 · E 蹲下 · F 趴下 · 空格跳/翻窗');
+      showKeyLegend(true);
     }
     if (G.mode === 'menu') { if (k === 'enter' || k === 'space') startGame(); return; }
     if (G.mode !== 'play') return;
-    if (k === 'c') toggleCrouch();
+    if (e.repeat) return;
+    if (k === 'a') toggleAds();          // A = aim 开镜
+    if (k === 'b') toggleBag();          // B = backpack 背包
+    if (k === 'c') toggleVehicle();      // C = 上/下载具
+    if (k === 'd') startReload();        // D = 换弹
+    if (k === 'e') toggleCrouch();       // E = 蹲下
+    if (k === 'x') toggleCrouch();       // X = 蹲下（兼容旧键）
+    if (k === 'f') toggleProne();        // F = 趴下
     if (k === 'space') { if (!PLAYER.driving) input.jump = true; }
     if (k === 'r') startReload();
-    if (k === 'f') toggleVehicle();
     if (k === 'p') toggleAds();
-    if (k === 'b') toggleBag();
   }, true);
   window.addEventListener('keyup', (e) => { input.keys[keyNameOf(e)] = false; }, true);
   window.addEventListener('blur', () => { for (const kk in input.keys) input.keys[kk] = false; input.fire = false; });
-  let dragging = false, dragX = 0, dragY = 0;
+  /* 鼠标：拖动只转身，抬起时没动过才算一次单击（打一发） */
+  let dragging = false, dragX = 0, dragY = 0, dragDist = 0, dragBtn = -1;
+  const endDrag = () => { dragging = false; dragBtn = -1; };
   canvas.addEventListener('mousedown', (e) => {
     if (G.mode !== 'play') return;
-    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    if (e.button === 2) { toggleAds(); return; }
+    if (e.button !== 0) return;
+    if (PLAYER.driving) { dragging = false; return; }
+    dragging = true; dragBtn = 0; dragX = e.clientX; dragY = e.clientY; dragDist = 0;
+    input.holdFire = true; input.holdT = 0;
   });
-  window.addEventListener('mouseup', () => { dragging = false; });
   window.addEventListener('mousemove', (e) => {
     if (!dragging || G.mode !== 'play') return;
-    input.lookDX += e.clientX - dragX;
-    input.lookDY += e.clientY - dragY;
+    const dx = e.clientX - dragX, dy = e.clientY - dragY;
+    dragDist += Math.abs(dx) + Math.abs(dy);
     dragX = e.clientX; dragY = e.clientY;
+    if (dragDist > 8) { input.holdFire = false; input.holdT = 0; input.fire = false; }
+    const d = lookDelta(dx, dy);
+    input.lookDX += d[0]; input.lookDY += d[1];
     input.lookScale = 0.0036;
   });
-  canvas.addEventListener('mousedown', (e) => {
-    if (G.mode !== 'play') return;
-    if (e.button === 0) input.fire = true;
-    if (e.button === 2) toggleAds();
+  window.addEventListener('mouseup', (e) => {
+    if (dragging && dragBtn === 0 && e.button === 0 && dragDist <= 8 && G.mode === 'play' && !PLAYER.driving) {
+      input.shot = (input.shot | 0) + 1;   // 单击：只打一发，拖动绝不开枪
+    }
+    input.holdFire = false; input.holdT = 0; input.fire = false;
+    endDrag();
   });
-  window.addEventListener('mouseup', () => { input.fire = false; });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
   /* 按钮 */
@@ -5912,6 +6041,8 @@ function bindInput() {
   press(btnCrouch, () => { toggleCrouch(); });
   press(btnReload, () => { startReload(); });
   press(btnEnter, () => { toggleVehicle(); });
+  const btnProne = document.getElementById('btnProne');
+  if (btnProne) press(btnProne, () => { toggleProne(); });
 }
 
 function toggleAds() {
@@ -5920,9 +6051,29 @@ function toggleAds() {
   if (PLAYER.ads) Sfx.ui();
 }
 function toggleCrouch() {
+  if (PLAYER.prone) { PLAYER.prone = false; refreshProneBtn(); }
   PLAYER.crouch = !PLAYER.crouch;
   btnCrouch.classList.toggle('on', PLAYER.crouch);
   Sfx.ui();
+}
+/* 趴下：视野压到最低，适合雨棚下 / 掩体后伏击，只能低速爬行 */
+function refreshProneBtn() {
+  const bp = document.getElementById('btnProne');
+  if (bp) bp.classList.toggle('on', !!PLAYER.prone);
+}
+function toggleProne() {
+  if (PLAYER.driving || G.mode !== 'play') return;
+  PLAYER.prone = !PLAYER.prone;
+  if (PLAYER.prone) { PLAYER.crouch = false; btnCrouch.classList.remove('on'); }
+  refreshProneBtn();
+  toast(PLAYER.prone ? '趴下 · 移动变慢，适合掩体后狙击' : '起身');
+  Sfx.ui();
+}
+/* 电脑端键位提示 */
+function showKeyLegend(on) {
+  const el = document.getElementById('keyHud');
+  if (el) el.classList.toggle('on', !!on);
+  document.body.classList.toggle('kbhint', !!on);
 }
 
 /* ---------------- 菜单交互 ---------------- */
@@ -6188,6 +6339,11 @@ function tick() {
   G.t += dt;
 
   if (G.mode === 'play') {
+    // 鼠标按住不动超过 0.32 秒才进入连发（拖动视角永远不开枪）
+    if (input.holdFire) {
+      input.holdT = (input.holdT || 0) + dt;
+      if (input.holdT > 0.32 && !PLAYER.driving) input.fire = true;
+    }
     updatePlayer(dt);
     updateAIVehicles(dt);
     updateDoors(dt);
